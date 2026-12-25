@@ -34,11 +34,22 @@
   const header = $("[data-site-header]");
   const progress = $(".reading-progress");
   const article = $(".doc-article");
+  const toc = $(".toc");
   const tocLinks = $$("[data-toc-link]");
   const tocTargets = tocLinks.map(link => {
     try { return document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1))); } catch (error) { return null; }
   });
   let ticking = false;
+  let activeTocIndex = -1;
+  function keepActiveTocVisible(index) {
+    // 长目录在自己的栏内滚动，避免当前章节的高亮落到屏幕下方。
+    if (!toc || toc.scrollHeight <= toc.clientHeight + 1) return;
+    const box = toc.getBoundingClientRect();
+    const linkBox = tocLinks[index].getBoundingClientRect();
+    const padding = 16;
+    if (linkBox.top < box.top + padding) toc.scrollTop += linkBox.top - (box.top + padding);
+    else if (linkBox.bottom > box.bottom - padding) toc.scrollTop += linkBox.bottom - (box.bottom - padding);
+  }
   function updateReadingUi() {
     ticking = false;
     const y = window.scrollY || window.pageYOffset || 0;
@@ -65,6 +76,10 @@
         link.classList.toggle("is-active", active);
         if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
       });
+      if (currentIndex !== activeTocIndex) {
+        activeTocIndex = currentIndex;
+        keepActiveTocVisible(currentIndex);
+      }
     }
   }
   function requestReadingUpdate() {
@@ -96,12 +111,12 @@
   });
   window.addEventListener("resize", () => { if (window.innerWidth > 960 && document.body.classList.contains("nav-open")) setNav(false); });
 
-  // ---------- Original isometric study: Textured / Solid / Wireframe ----------
+  // ---------- Original isometric study: texture / solid / wireframe ----------
   const heroStage = $("#hero-stage");
   if (heroStage) {
     const modeButtons = $$(".mode-btn");
     const caption = $("[data-mode-caption]");
-    const captions = { textured: "Textured · 贴图与材质", solid: "Solid · 纯色体块", wireframe: "Wireframe · 线框结构" };
+    const captions = { textured: "纹理 · 贴图与材质", solid: "实体 · 纯色体块", wireframe: "线框 · 结构轮廓" };
     modeButtons.forEach(button => {
       button.addEventListener("click", () => {
         const mode = button.dataset.mode;

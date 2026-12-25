@@ -105,6 +105,36 @@ try {
   const robots = read("robots.txt");
   verify(robots.includes("Sitemap: " + site.url + "/sitemap.xml"), "robots.txt 未声明 sitemap");
 
+
+  // 界面术语回归：先剥掉代码、SVG 与标签，只扫描读者实际看见的正文与模板文案。
+  // 插件名、文件名、快捷键字母和技术缩写可以保留英文；已由官方简体语言包汉化的界面词统一用中文。
+  function visibleProse(html) {
+    return decodeEntities(html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+      .replace(/<pre\b[\s\S]*?<\/pre>/gi, " ").replace(/<code\b[\s\S]*?<\/code>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  }
+  const legacyUi = [
+    [/\bBox UV\b/i, "箱型 UV"], [/\bPer[- ]face(?: UV)?\b/i, "逐面 UV"], [/\bInflate\b/i, "膨胀"], [/\bMirror Painting\b/i, "镜像绘画"],
+    [/\bLock Alpha(?: Channel)?\b/i, "锁定 Alpha 通道"], [/\bPainting Grid\b/i, "绘画网格"], [/\bParent Model\b/i, "父级模型"], [/\b(?:Third|First) Person\b/i, "第三人称／第一人称"],
+    [/\bAction Control\b/i, "动作控制"], [/\bVertex Snap\b/i, "顶点捕捉"], [/\bGraph Editor\b/i, "图像编辑器"], [/\bPLAIN TEXT\b/, "纯文本"], [/\b(?:NOTE|TIP|WARNING|IMPORTANT|CAUTION)\b/, "提示框中文角标"],
+    [/\b(?:Display|Paint|Edit|Animate) mode\b/i, "显示调整／绘画／编辑／动画模式"], [/\b(?:Textured|Wireframe|Translation|Inflate|Flip)\b/, "已汉化的界面名词"],
+  ];
+  const canonicalUi = ["编辑模式", "绘画模式", "显示调整", "动画模式", "箱型 UV", "逐面 UV", "膨胀", "旋转", "偏移", "缩放", "第三人称右手", "第一人称右手", "掉落物", "展示框", "镜像绘画", "锁定 Alpha 通道", "绘画网格", "动作控制", "顶点捕捉"];
+  let allProse = "";
+  for (const file of expected) {
+    const prose = visibleProse(read(file));
+    allProse += " " + prose;
+    for (const [pattern, label] of legacyUi) verify(!pattern.test(prose), file + ": 正文仍用英文称已汉化的界面术语「" + label + "」");
+  }
+  for (const term of canonicalUi) verify(allProse.includes(term), "全站正文缺少官方中文术语：" + term);
+  const tipsMeta = pages.find(page => page.slug === "tips");
+  verify(tipsMeta.group === "进阶" && tipsMeta.sources.length === 9, "效率技巧页应归入进阶路线并列出九条可追溯来源");
+  const tipsRaw = read("tips.html");
+  for (const source of tipsMeta.sources) verify(tipsRaw.includes('href="' + source.url + '"'), "效率技巧页缺少来源链接：" + source.url);
+  verify(tipsMeta.sources.every(source => /[\u4e00-\u9fff]/.test(source.label)), "效率技巧来源的展示标题应使用中文概述");
+  verify(!tipsRaw.includes("callout__en") && !tipsRaw.includes("PLAIN TEXT") && tipsRaw.includes('<span class="code-block__lang">纯文本</span>'), "效率技巧页模板残留英文标签或缺少中文代码语言标签");
+  const treated = visibleProse(read("item.html")) + " " + visibleProse(read("display.html")) + " " + visibleProse(read("package.html"));
+  verify(!/\bDisplay (?:mode|panel|problem|settings)\b/i.test(treated), "物品与资源包正文不应把显示调整模式残留为旧英文");
   console.log("Static checks: " + filesChecked + " HTML files · " + idsChecked + " unique ids · " + linksChecked + " internal links/assets · " + blocksChecked + " code blocks · " + index.sections.length + " search sections");
   if (failures.length) { for (const failure of failures) console.error("  FAIL " + failure); console.error("Failed: " + failures.length + " static check(s)"); process.exitCode = 1; }
   else console.log("All static checks passed.");

@@ -38,9 +38,9 @@
 <aside class="sidebar" id="sidebar" aria-label="章节目录">
   <div class="sidebar__inner">
     <button class="icon-btn sidebar__close" type="button" aria-label="关闭章节目录" data-nav-close><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="sidebar__top"><p class="side-kicker">FIELD INDEX · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
+    <div class="sidebar__top"><p class="side-kicker">手帖索引 · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
 <div class="side-group"><p class="side-group__label"><strong>入门</strong><span class="side-group__rule"></span><span>01 / 04 节</span></p><ul class="side-links"><li><a class="side-link is-active" href="start.html" aria-current="page"><span class="side-link__num">01</span><span>选型与准备</span></a></li><li><a class="side-link" href="block.html"><span class="side-link__num">02</span><span>方块：捏出第一块</span></a></li><li><a class="side-link" href="item.html"><span class="side-link__num">03</span><span>物品：从 2D 到 3D</span></a></li><li><a class="side-link" href="texture.html"><span class="side-link__num">04</span><span>UV 与像素贴图</span></a></li></ul></div>
-<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>Display 与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>显示调整与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
 <div class="side-group"><p class="side-group__label"><strong>拓展</strong><span class="side-group__rule"></span><span>03 / 02 节</span></p><ul class="side-links"><li><a class="side-link" href="plugins.html"><span class="side-link__num">08</span><span>插件与有趣功能</span></a></li><li><a class="side-link" href="faq.html"><span class="side-link__num">09</span><span>常见问题与排错</span></a></li></ul></div>
     <div class="sidebar__foot"><div class="side-card"><p class="side-card__title"><i></i>阅读提示</p><p>本篇约 5 分钟读完。示例会随版本演进，请以你的游戏与工具版本为准；发现笔误或更好的做法，欢迎到 <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">GitHub</a> 告诉我。</p></div></div>
   </div>
@@ -49,21 +49,21 @@
   <div class="docs-content">
     <main class="doc-main" id="main-content">
       <article class="doc-article prose">
-        <header class="doc-hero" data-chapter="01"><div class="doc-hero__meta"><span class="chapter-badge">第 01 帖 · NOTE</span><span class="chapter-group-label">入门路线 / 入门</span></div><h1 class="doc-title">先选对格式，再动手</h1></header>
+        <header class="doc-hero" data-chapter="01"><div class="doc-hero__meta"><span class="chapter-badge">第 01 帖</span><span class="chapter-group-label">入门路线 / 入门</span></div><h1 class="doc-title">先选对格式，再动手</h1></header>
 <div class="lead"><p>工具已经替你省掉了建模的门槛，但没人能替你选对格式。花两分钟搞清楚目标，比事后重画三小时便宜得多。</p></div>
 <h2 id="两分钟认清这张工作台">两分钟，认清这张工作台<a class="heading-anchor" href="#两分钟认清这张工作台" aria-label="链接到这一节">#</a></h2>
-<p>Blockbench 是一款免费、开源的 low-poly 3D 编辑器，擅长立方体、低模网格与像素贴图，也内置了 UV 自动展开、2D／3D 绘制、骨骼动画和插件商店。它像一个可以换模具的工作台：<strong>模具叫「格式」，作品叫「项目」</strong>。</p>
+<p>Blockbench 是一款免费、开源的低多边形 3D 编辑器，擅长立方体、低模网格与像素贴图，也内置了 UV 自动展开、2D／3D 绘制、骨骼动画和插件商店。它像一个可以换模具的工作台：<strong>模具叫「格式」，作品叫「项目」</strong>。</p>
 <p>做 Java 版模型时，你大部分时间会在下面三个模式之间来回切：</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>模式</th><th>你在里面做什么</th><th>对应手记</th></tr></thead><tbody><tr><td><strong>Edit · 编辑</strong></td><td>摆放骨骼与立方体，改尺寸和旋转，处理 UV</td><td><a href="block.html">方块建模</a>、<a href="item.html">物品建模</a></td></tr><tr><td><strong>Paint · 绘制</strong></td><td>在 2D 画布或模型表面画像素贴图</td><td><a href="texture.html">UV 与像素贴图</a></td></tr><tr><td><strong>Display · 展示</strong></td><td>切到手持、GUI、展示框等场景，调位置、旋转和缩放</td><td><a href="display.html">Display 与手持视角</a></td></tr></tbody></table></div>
-<p>如果格式支持动画，还会出现 <strong>Animate · 动画</strong>；但经典「Java Block/Item」格式本身不提供模型动画。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>模式</th><th>你在里面做什么</th><th>对应手记</th></tr></thead><tbody><tr><td><strong>编辑模式</strong></td><td>摆放骨骼与立方体，改尺寸和旋转，处理 UV</td><td><a href="block.html">方块建模</a>、<a href="item.html">物品建模</a></td></tr><tr><td><strong>绘画模式</strong></td><td>在 2D 画布或模型表面画像素贴图</td><td><a href="texture.html">UV 与像素贴图</a></td></tr><tr><td><strong>显示调整</strong></td><td>切到手持、物品栏、展示框等场景，调旋转、偏移和缩放</td><td><a href="display.html">显示调整与手持视角</a></td></tr></tbody></table></div>
+<p>如果格式支持动画，还会出现 <strong>动画模式</strong>；但经典「Java Block/Item」格式本身不提供模型动画。</p>
 <h2 id="四种需求四条岔路">四种需求，四条岔路<a class="heading-anchor" href="#四种需求四条岔路" aria-label="链接到这一节">#</a></h2>
 <p>先别急着点「新建」。对照下面的表，选你真正要做的那件事：</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>你想要的</th><th>在 Blockbench 里选</th><th>最终交付到哪</th></tr></thead><tbody><tr><td>改造原版方块的外观，做资源包</td><td><strong>Java Block/Item</strong></td><td>方块模型 JSON + 材质 + 方块状态，详见<a href="package.html">装进资源包</a></td></tr><tr><td>给手持物品换上 2D 贴图或 3D 立体模型</td><td><strong>Java Block/Item</strong></td><td>物品模型，1.21.4+ 还要物品定义；见<a href="item.html">物品建模</a></td></tr><tr><td>给模组新增会动的方块、物品或实体</td><td><strong>GeckoLib Models &amp; Animations</strong> 等</td><td>模型 + 动画交给模组加载器，再由 Java 代码注册</td></tr><tr><td>不写模组，也想让 Java 版「动起来」</td><td><strong>Animated Java</strong> 等插件</td><td>资源包 + 数据包，由展示实体驱动；见<a href="plugins.html">插件图鉴</a></td></tr></tbody></table></div>
 <p>也要区分项目目标。原版资源包可以<strong>替换或追加模型资源</strong>，但纯资源包不能凭空注册一个新的方块 ID 或物品 ID。想加入真正全新的方块、物品，通常需要模组加载器，或者服务端插件提供的自定义物品系统；数据包和展示实体是另一条不注册新 ID 的视觉路线。</p>
-<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">i</span>旁注<span class="callout__en">NOTE</span></div><div class="callout__body">这张手记的主线是 <strong>Java Block/Item</strong>，示例按 Java 1.21.4+ 的资源目录讲解。基岩版（Bedrock）的模型格式、实体与动画是另一套体系，不要混用同一个导出文件。</p></div></aside>
+<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">ⓘ</span>旁注</div><div class="callout__body">这张手记的主线是 <strong>Java Block/Item</strong>，示例按 Java 1.21.4+ 的资源目录讲解。基岩版的模型格式、实体与动画是另一套体系，不要混用同一个导出文件。</p></div></aside>
 <h2 id="三个容易混为一谈的名词">三个容易混为一谈的名词<a class="heading-anchor" href="#三个容易混为一谈的名词" aria-label="链接到这一节">#</a></h2>
 <p><strong>1. .bbmodel 是源文件。</strong> 它保存你的方块、贴图、显示变换和编辑状态，是下次还能继续改的项目文件。导出出的 .json 才是 Minecraft（或模组）读取的模型。建议永远先保存 .bbmodel，再导出 JSON；不要在导出的 JSON 上手工补细节。</p>
-<p><strong>2. 资源包改外观，数据包改逻辑。</strong> 资源包（resource pack）负责模型、贴图、语言等客户端资源；数据包（data pack）负责战利品表、配方、函数等数据。<strong>Animated Java</strong> 会把展示实体的动画同时打包成资源包和数据包，但那是展示实体表演，不是多了一个可放置的方块。</p>
+<p><strong>2. 资源包改外观，数据包改逻辑。</strong> 资源包负责模型、贴图、语言等客户端资源；数据包负责战利品表、配方、函数等数据。<strong>Animated Java</strong> 会把展示实体的动画同时打包成资源包和数据包，但那是展示实体表演，不是多了一个可放置的方块。</p>
 <p><strong>3. 方块模型与物品模型同格式，不同入口。</strong> 两者都能在 Java Block/Item 里做，但方块模型通常由方块状态文件引用，物品模型由物品的定义或物品模型 JSON 引用。拿方块模型直接塞进物品栏，常常会得到一个比例奇怪、朝向也不对的「大砖头」。</p>
 <h2 id="安装只去两个地方">安装：只去两个地方<a class="heading-anchor" href="#安装只去两个地方" aria-label="链接到这一节">#</a></h2>
 <ul>
@@ -78,16 +78,16 @@
 <li><strong>把源文件放在固定位置</strong>：例如项目目录下建一个 <code>workbench/</code> 存 .bbmodel，导出文件交给另一个 <code>resourcepack/</code> 目录。备份与版本管理都更省心。</li>
 <li><strong>接受备份的存在</strong>：Blockbench 默认会自动创建备份，间隔可调；但自动保存不是 Git，重要项目还是自己多做一步另存。</li>
 </ol>
-<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门<span class="callout__en">TIP</span></div><div class="callout__body">第一件作品只做一块 16×16 像素的小方块。把颜色、UV、导出、进游戏整条链路跑通，再挑战复杂模型，挫败感会少很多。</p></div></aside>
+<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门</div><div class="callout__body">第一件作品只做一块 16×16 像素的小方块。把颜色、UV、导出、进游戏整条链路跑通，再挑战复杂模型，挫败感会少很多。</p></div></aside>
 <h2 id="下一步">下一步<a class="heading-anchor" href="#下一步" aria-label="链接到这一节">#</a></h2>
 <p>格式选好了，就可以去<a href="block.html">方块建模</a>捏第一块发光的苔藓灯，或者直接跳到<a href="item.html">物品建模</a>做一把能握在手里的短刃。碰到不确定的术语，留在浏览器里的 Ctrl + F 或右上角搜索会一直陪着你。</p>
-<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方的 Formats、Overview &amp; Tips 与 Minecraft Style Guide。作者与版本信息核对日期：2026-12-26。</p></aside>
+<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方的《模型格式》《总览与技巧》与《Minecraft 风格指南》。作者与版本信息核对日期：2026-12-26。</p></aside>
 
       </article>
-      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · Official sources</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench · Formats</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench · Overview & Tips</a></div></aside>
+      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · 官方与社区资料</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench 官方文档 · 模型格式</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench 官方盘点 · 总览与技巧</a></div></aside>
 <nav class="doc-pager" aria-label="章节翻页"><a class="pager-card pager-card--next" href="block.html" rel="next"><span class="pager-card__kicker">下一篇 · 第 02 帖 →</span><span class="pager-card__meta">入门 · 约 8 分钟</span><strong>方块建模：捏亮一盏苔藓灯</strong></a></nav>
     </main>
-<aside class="toc" aria-label="本页目录"><p class="toc__label">On this page · 本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#两分钟认清这张工作台" data-toc-link>两分钟，认清这张工作台</a></li>
+<aside class="toc" aria-label="本页目录"><p class="toc__label">本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#两分钟认清这张工作台" data-toc-link>两分钟，认清这张工作台</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#四种需求四条岔路" data-toc-link>四种需求，四条岔路</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#三个容易混为一谈的名词" data-toc-link>三个容易混为一谈的名词</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#安装只去两个地方" data-toc-link>安装：只去两个地方</a></li>
@@ -103,7 +103,7 @@
         <p class="footer__blurb">把建模的笨功夫，整理成能顺手翻的笔记。关于 Java 方块、物品、贴图，还有那些让编辑器更好玩的小工具。<br>愿你的下一件作品，既有像素的分寸，也有自己的脾气。</p>
         <p class="footer__stamp"><i></i> 笔记校对 · 2026-12-26 · Blockbench 5.2.4</p>
       </div>
-      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · Display 视角</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · 显示调整</a></li></ul></div>
       <div class="footer-col"><p class="footer-col__title">官方与延伸</p><ul><li><a href="https://blockbench.net/" target="_blank" rel="noopener noreferrer">Blockbench 官网<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/downloads" target="_blank" rel="noopener noreferrer">下载最新版本<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/wiki/" target="_blank" rel="noopener noreferrer">使用手册与 Wiki<span class="ext">↗</span></a></li><li><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方 plugins.json<span class="ext">↗</span></a></li><li><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">本站 GitHub 仓库<span class="ext">↗</span></a></li></ul></div>
     </div>
     <div class="footer__bottom">
@@ -116,9 +116,9 @@
 <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">
   <div class="search-panel">
     <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>
-    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
-    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 113 节可搜</span></div>
-    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="Display">Display</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、显示调整、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
+    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 126 节可搜</span></div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="显示调整">显示调整</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
     <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>
   </div>
 </dialog>

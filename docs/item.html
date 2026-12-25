@@ -38,9 +38,9 @@
 <aside class="sidebar" id="sidebar" aria-label="章节目录">
   <div class="sidebar__inner">
     <button class="icon-btn sidebar__close" type="button" aria-label="关闭章节目录" data-nav-close><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="sidebar__top"><p class="side-kicker">FIELD INDEX · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
+    <div class="sidebar__top"><p class="side-kicker">手帖索引 · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
 <div class="side-group"><p class="side-group__label"><strong>入门</strong><span class="side-group__rule"></span><span>01 / 04 节</span></p><ul class="side-links"><li><a class="side-link" href="start.html"><span class="side-link__num">01</span><span>选型与准备</span></a></li><li><a class="side-link" href="block.html"><span class="side-link__num">02</span><span>方块：捏出第一块</span></a></li><li><a class="side-link is-active" href="item.html" aria-current="page"><span class="side-link__num">03</span><span>物品：从 2D 到 3D</span></a></li><li><a class="side-link" href="texture.html"><span class="side-link__num">04</span><span>UV 与像素贴图</span></a></li></ul></div>
-<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>Display 与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>显示调整与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
 <div class="side-group"><p class="side-group__label"><strong>拓展</strong><span class="side-group__rule"></span><span>03 / 02 节</span></p><ul class="side-links"><li><a class="side-link" href="plugins.html"><span class="side-link__num">08</span><span>插件与有趣功能</span></a></li><li><a class="side-link" href="faq.html"><span class="side-link__num">09</span><span>常见问题与排错</span></a></li></ul></div>
     <div class="sidebar__foot"><div class="side-card"><p class="side-card__title"><i></i>阅读提示</p><p>本篇约 10 分钟读完。示例会随版本演进，请以你的游戏与工具版本为准；发现笔误或更好的做法，欢迎到 <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">GitHub</a> 告诉我。</p></div></div>
   </div>
@@ -49,17 +49,17 @@
   <div class="docs-content">
     <main class="doc-main" id="main-content">
       <article class="doc-article prose">
-        <header class="doc-hero" data-chapter="03"><div class="doc-hero__meta"><span class="chapter-badge">第 03 帖 · NOTE</span><span class="chapter-group-label">入门路线 / 入门</span></div><h1 class="doc-title">物品建模：从一张图标到一把 3D 短刃</h1></header>
+        <header class="doc-hero" data-chapter="03"><div class="doc-hero__meta"><span class="chapter-badge">第 03 帖</span><span class="chapter-group-label">入门路线 / 入门</span></div><h1 class="doc-title">物品建模：从一张图标到一把 3D 短刃</h1></header>
 <div class="lead"><p>物品栏里的每把剑都在讲故事。你可以从一张顺眼的 16 像素贴图开始，也可以捏一把真正能转着看的翠羽短刃。</p></div>
 <h2 id="先选路线纸片还是雕塑">先选路线：纸片还是雕塑？<a class="heading-anchor" href="#先选路线纸片还是雕塑" aria-label="链接到这一节">#</a></h2>
 <p>Java 版物品的外观有两种主流做法，它们常被混在一起聊：</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-4"><thead><tr><th>路线</th><th>观感</th><th>模型由什么组成</th><th>适合</th></tr></thead><tbody><tr><td><strong>2D 贴图物品</strong></td><td>手持时像一张薄薄的像素图标，GUI 里最清爽</td><td>一张贴图 + 父模型，没有 <code>elements</code></td><td>工具、食物、材料、UI 图标、快节奏的像素风</td></tr><tr><td><strong>3D 物品模型</strong></td><td>有厚度与多个可读面，能在手里旋转、侧看</td><td>立方体几何 + 贴图，可再调各视角的变换</td><td>纪念品、武器外观、机械零件、收藏卡、资源包里的「哇」</td></tr></tbody></table></div>
 <p>两者都能在 <strong>Java Block/Item</strong> 格式里完成，都可以先有一张 16 × 16 或更高分辨率的像素贴图。区别在于：2D 路线是<strong>给图标套上原版的持握姿势</strong>，3D 路线是<strong>自己捏几何，再自己安排它在每个场景里的姿势</strong>。</p>
-<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">i</span>旁注<span class="callout__en">NOTE</span></div><div class="callout__body">本文示例使用命名空间 <code>jadeblade</code>，本教程的两条路线各有一个物品 ID：路线 A 的 2D 图标物品是 <code>jadeblade:jade_blade_icon</code>，路线 B 的 3D 物品是 <code>jadeblade:jade_blade</code>。资源包里它只是资源的命名空间；要让它成为一个能获得的独立物品，还需模组、数据包组件或服务端插件的支持。纯原版资源包能改的是已有物品的外观。</p></div></aside>
+<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">ⓘ</span>旁注</div><div class="callout__body">本文示例使用命名空间 <code>jadeblade</code>，本教程的两条路线各有一个物品 ID：路线 A 的 2D 图标物品是 <code>jadeblade:jade_blade_icon</code>，路线 B 的 3D 物品是 <code>jadeblade:jade_blade</code>。资源包里它只是资源的命名空间；要让它成为一个能获得的独立物品，还需模组、数据包组件或服务端插件的支持。纯原版资源包能改的是已有物品的外观。</p></div></aside>
 <h2 id="路线-a2d-图标物品十分钟完成第一条闭环">路线 A：2D 图标物品，十分钟完成第一条闭环<a class="heading-anchor" href="#路线-a2d-图标物品十分钟完成第一条闭环" aria-label="链接到这一节">#</a></h2>
 <p>先做一把平面小短刃 <code>jade_blade_icon</code>，弄懂「贴图 → 模型 → 父模型 → 物品定义」的关系。</p>
 <h3 id="1-画一张好认的图标">1. 画一张好认的图标<a class="heading-anchor" href="#1-画一张好认的图标" aria-label="链接到这一节">#</a></h3>
-<p>在 Paint 模式新建一张 <strong>16 × 16</strong> 的透明贴图。透明的地方就是物品栏看见的背景，不要给整张图上底色，否则物品会带一个方块底板。握持朝向通常是<strong>刀尖指向右上、握柄在左下</strong>，这符合原版工具的视觉习惯。</p>
+<p>在绘画模式新建一张 <strong>16 × 16</strong> 的透明贴图。透明的地方就是物品栏看见的背景，不要给整张图上底色，否则物品会带一个方块底板。握持朝向通常是<strong>刀尖指向右上、握柄在左下</strong>，这符合原版工具的视觉习惯。</p>
 <ul>
 <li>用最深的颜色画轮廓与握柄，外面不要加柔边或半透明抗锯齿；像素画的边缘越硬，缩小时越干净。</li>
 <li>给刃身留一条最亮的中线，周围以青绿渐变到深绿，几十个像素也能有金属感。</li>
@@ -67,7 +67,7 @@
 </ul>
 <p>画完后，保存 .bbmodel，再把贴图导出为 PNG，例如 <code>jade_blade_icon.png</code>。</p>
 <h3 id="2-让模型只引用贴图">2. 让模型只引用贴图<a class="heading-anchor" href="#2-让模型只引用贴图" aria-label="链接到这一节">#</a></h3>
-<p>在同一个 <code>Java Block/Item</code> 项目中，2D 物品不需要立方体元素；模型设置里的 <strong>Parent Model</strong> 决定后续行为：</p>
+<p>在同一个 <code>Java Block/Item</code> 项目中，2D 物品不需要立方体元素；模型设置里的 <strong>父级模型</strong>决定后续行为：</p>
 <ul>
 <li>工具、武器等希望拿在手里像原版镐剑：父模型选 <code>item/handheld</code>；</li>
 <li>普通平面图标：父模型选 <code>item/generated</code>（或让 Blockbench 按 2D 物品自动选择的生成型父模型）。</li>
@@ -93,8 +93,8 @@
 <p>现在把同样的配色变成能转着看的立体短刃。它不需要很长，重点是<strong>从每个方向都能读出轮廓与材质</strong>。</p>
 <h3 id="1-建立项目与结构草图">1. 建立项目与结构草图<a class="heading-anchor" href="#1-建立项目与结构草图" aria-label="链接到这一节">#</a></h3>
 <p>新建 Java Block/Item 项目，命名 <code>jade_blade</code>。先在纸上或 2D 贴图上画出大致拆件，再在 Blockbench 里按「从底往上」的顺序添加：</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-4"><thead><tr><th>部件</th><th>建议尺寸（X × Y × Z）</th><th>造型任务</th><th>主色</th></tr></thead><tbody><tr><td><strong>柄尾 Pommel</strong></td><td>3 × 2 × 3</td><td>最底端的小配重，轮廓略宽于握柄</td><td>古铜</td></tr><tr><td><strong>握柄 Grip</strong></td><td>2 × 4 × 2</td><td>接在柄尾上，细而深，给手一个握持的想象</td><td>深墨绿</td></tr><tr><td><strong>护手 Guard</strong></td><td>8 × 2 × 3</td><td>横向展开，是整把刃第二宽的「肩」</td><td>古铜，边缘点青</td></tr><tr><td><strong>刃身 Blade</strong></td><td>3 × 10 × 1</td><td>接在护手上，最细长也最亮的主体</td><td>青玉绿到奶油白</td></tr><tr><td><strong>羽饰 Feather</strong></td><td>3 × 4 × 1</td><td>垂在护手一侧的小翠羽，打破严肃的轴对称</td><td>亮青 + 黄绿</td></tr></tbody></table></div>
-<p>整体约 18 个单位高、最宽处 8–9 个单位。3D 物品不需要跟方块一样被 16 单位卡死，只要在目标版本的模型尺寸范围内即可；真正决定它在屏幕上多大多小的是后面的 <strong>Display 缩放</strong>。羽饰可以不对称，让模型有自己的记忆点；主刃保持竖直，方便新手对齐。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-4"><thead><tr><th>部件</th><th>建议尺寸（X × Y × Z）</th><th>造型任务</th><th>主色</th></tr></thead><tbody><tr><td><strong>柄尾</strong></td><td>3 × 2 × 3</td><td>最底端的小配重，轮廓略宽于握柄</td><td>古铜</td></tr><tr><td><strong>握柄</strong></td><td>2 × 4 × 2</td><td>接在柄尾上，细而深，给手一个握持的想象</td><td>深墨绿</td></tr><tr><td><strong>护手</strong></td><td>8 × 2 × 3</td><td>横向展开，是整把刃第二宽的「肩」</td><td>古铜，边缘点青</td></tr><tr><td><strong>刃身</strong></td><td>3 × 10 × 1</td><td>接在护手上，最细长也最亮的主体</td><td>青玉绿到奶油白</td></tr><tr><td><strong>羽饰</strong></td><td>3 × 4 × 1</td><td>垂在护手一侧的小翠羽，打破严肃的轴对称</td><td>亮青 + 黄绿</td></tr></tbody></table></div>
+<p>整体约 18 个单位高、最宽处 8–9 个单位。3D 物品不需要跟方块一样被 16 单位卡死，只要在目标版本的模型尺寸范围内即可；真正决定它在屏幕上多大多小的是后面在<strong>显示调整</strong>里做的缩放。羽饰可以不对称，让模型有自己的记忆点；主刃保持竖直，方便新手对齐。</p>
 <p>几个立体造型原则：</p>
 <ul>
 <li><strong>厚度在 Z 轴，轮廓在 X–Y 平面。</strong> 刃身只有 1 单位厚，正反面都能读成一片；如果做成 4 × 4 × 4 的方棍，就没有刃的感觉了。</li>
@@ -102,16 +102,16 @@
 <li><strong>用倒角思路做假体积。</strong> 在像素层面把刃的侧边涂暗、正面涂亮，比真的切出斜面更省事；小尺寸物品也更容易保持锐利。</li>
 <li><strong>不要照搬方块贴图。</strong> 方块要经得起贴近看，手持物品常缩小到几十像素；此时大块明暗分区比细碎噪点更重要。</li>
 </ul>
-<h3 id="2-用-per-face-uv-安排每个面">2. 用 Per-face UV 安排每个面<a class="heading-anchor" href="#2-用-per-face-uv-安排每个面" aria-label="链接到这一节">#</a></h3>
-<p>3D 物品通常比方块更推荐 <strong>Per-face UV（逐面 UV）</strong>。它把每个面的 UV 单独贴在立方体上，你能准确控制「正面亮、侧面暗、背面稍暗」的贴图区域，旋转某个立方体 90° 时映射也更稳定。代价是你得管理面与贴图区域的对应关系；如果只是用统一贴图，仍然可以从 Box UV 起步，不必教条。</p>
+<h3 id="2-用逐面-uv-安排每个面">2. 用逐面 UV 安排每个面<a class="heading-anchor" href="#2-用逐面-uv-安排每个面" aria-label="链接到这一节">#</a></h3>
+<p>3D 物品通常比方块更推荐<strong>逐面 UV</strong>。它把每个面的 UV 单独贴在立方体上，你能准确控制「正面亮、侧面暗、背面稍暗」的贴图区域，旋转某个立方体 90° 时映射也更稳定。代价是你得管理面与贴图区域的对应关系；如果只是用统一贴图，仍然可以从箱型 UV 起步，不必教条。</p>
 <p>做法很直接：</p>
 <ol>
 <li>新建一张属于物品的贴图（例如 32 × 32 或 64 × 64），按部件大致划分区域：给刃身留一块最大的竖直长条，古铜和墨绿区域各留小格，羽饰单独留一块。</li>
-<li>在 Edit 或 UV 模式中，选每个立方体的每个面，把它们对齐到贴图上的对应色块；对需要翻转的面使用 UV 旋转，不要辛辛苦苦把贴图倒出来。</li>
+<li>在编辑模式或 UV 编辑器中，选每个立方体的每个面，把它们对齐到贴图上的对应色块；对需要翻转的面使用 UV 旋转，不要辛辛苦苦把贴图倒出来。</li>
 <li>对正反面这种大面积，先铺中间调再拉渐变式明暗；窄侧面直接给统一暗色，既省 UV 空间又符合光从正面来。</li>
-<li>用 Mesh 之外的纯立方体就足够表达这把刃。想做复杂斜切、曲面或连续过渡，再考虑模组支持的 Mesh／高模路线，不要强行把高模硬塞进经典资源包模型。</li>
+<li>用纯立方体就足够表达这把刃。想做复杂斜切、曲面或连续过渡，再考虑模组支持的网格模型或高模路线，不要强行把高模硬塞进经典资源包模型。</li>
 </ol>
-<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">PLAIN TEXT</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg><span>复制</span></button></div><pre tabindex="0" aria-label="PLAIN TEXT代码块"><code class="hljs language-text">贴图布局示意（不是可执行文件）
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">纯文本</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg><span>复制</span></button></div><pre tabindex="0" aria-label="纯文本代码块"><code class="hljs language-text">贴图布局示意（不是可执行文件）
 ┌────────────────────────────────────┐
 │ 刃身正面      │ 刃身反面   │ 护手    │
 │ 浅→深青绿     │ 稍暗青绿   │ 古铜    │
@@ -123,16 +123,16 @@
 <h3 id="3-给正面设计一束刃光">3. 给正面设计一束「刃光」<a class="heading-anchor" href="#3-给正面设计一束刃光" aria-label="链接到这一节">#</a></h3>
 <p>一把好看的像素剑，亮部不是整片白，而是一条有节奏的亮带。以青玉色为例：刃身最外沿是较深的青绿（<code>#1f564b</code>），中部是主色（<code>#3e927b</code>），一段不完全连续的亮面用<code>#9fe0bd</code>，靠近刃尖的几点高光才用接近白色的<code>#f0ffe3</code>。</p>
 <p>护手与柄尾用同一套古铜色系，羽饰只在一侧出现亮青与黄绿色。把最亮、最饱和的颜色留给刃身，视线自然被它吸过去。注意背面不要复制正面的高光位置：背面本该稍暗，省一点亮度还能增加体积感。</p>
-<h2 id="在-display-模式里让它们真的像物品">在 Display 模式里，让它们真的像物品<a class="heading-anchor" href="#在-display-模式里让它们真的像物品" aria-label="链接到这一节">#</a></h2>
-<p>几何画完只完成了一半。切到 <strong>Display</strong> 模式，Blockbench 会给出物品在不同场景里的预览：左右手第一人称、左右手第三人称、物品栏 GUI、丢在地上的 Ground、挂在展示框或物品栏里的 Fixed 等。每种场景是一组位置、旋转、缩放变换，最终写进模型的 <code>display</code> 字段。</p>
+<h2 id="在显示调整模式里让它们真的像物品">在显示调整模式里，让它们真的像物品<a class="heading-anchor" href="#在显示调整模式里让它们真的像物品" aria-label="链接到这一节">#</a></h2>
+<p>几何画完只完成了一半。切到<strong>显示调整模式</strong>，Blockbench 会给出物品在不同场景里的预览：左右手第一人称、左右手第三人称、物品栏（GUI）、掉落物、展示框等。每种场景是一组旋转、偏移、缩放变换，最终写进模型的 <code>display</code> 字段。</p>
 <p>对 3D 短刃，先处理三个你最常看见的：</p>
 <ul>
 <li><strong>GUI</strong>：物品栏里是玩家的第一印象。目标是轮廓清楚、不要一面倒向观众；通常让模型略微侧身，露出正面和一点厚度。</li>
-<li><strong>Third Person Right Hand</strong>：跑步时别人看到的持握角度。刃尖朝前上方，握柄落在手附近，别让刃横着穿过身体。</li>
-<li><strong>First Person Right Hand</strong>：自己的第一人称视角。这里模型离镜头最近，过大、过近或截断是最常见问题；可能需要在手的前方缩小并稍微偏移。</li>
+<li><strong>第三人称右手</strong>：跑步时别人看到的持握角度。刃尖朝前上方，握柄落在手附近，别让刃横着穿过身体。</li>
+<li><strong>第一人称右手</strong>：自己的第一人称视角。这里模型离镜头最近，过大、过近或截断是最常见问题；可能需要在手的前方缩小并稍微偏移。</li>
 </ul>
-<p>用左边的场景 Tabs 切换，边看边调 Rotate、Translate、Scale。右利手调完，记得检查左利手和第一人称左手是否继承了对称的变换；性能上也可以只为需要的场景写 <code>display</code>；至于未写的场景会怎样继承，要以目标游戏版本的父模型实际表现和 Blockbench 预览为准。详细操作和故障排查请看下一页 <a href="display.html">Display 与手持视角</a>。</p>
-<p>父模型怎么选？2D 图标用 <code>item/generated</code> 或 <code>item/handheld</code> 最省事；3D 模型若想继承原版工具的持握基准，可以从 <code>item/handheld</code> 起步再在 Display 里覆盖；想彻底自主，则用不带显示预设的父模型，自己定义各个场景。无论选哪种，<strong>导出前都必须在 Display 的每个重要 Tab 里亲眼看过</strong>，模型不会读心，也不会自动替你猜一个好看的握姿。</p>
+<p>用左边的场景选项卡切换，边看边调旋转、偏移、缩放。右利手调完，记得检查左利手和第一人称左手是否继承了对称的变换；性能上也可以只为需要的场景写 <code>display</code>；至于未写的场景会怎样继承，要以目标游戏版本的父模型实际表现和 Blockbench 预览为准。详细操作和故障排查请看下一页<a href="display.html">显示调整与手持视角</a>。</p>
+<p>父模型怎么选？2D 图标用 <code>item/generated</code> 或 <code>item/handheld</code> 最省事；3D 模型若想继承原版工具的持握基准，可以从 <code>item/handheld</code> 起步再在显示调整里覆盖；想彻底自主，则用不带显示预设的父模型，自己定义各个场景。无论选哪种，<strong>导出前都必须在显示调整的每个重要选项卡里亲眼看过</strong>，模型不会读心，也不会自动替你猜一个好看的握姿。</p>
 <h2 id="保存与导出检查表">保存与导出检查表<a class="heading-anchor" href="#保存与导出检查表" aria-label="链接到这一节">#</a></h2>
 <ol>
 <li>保存 <code>jade_blade.bbmodel</code>，保留你的部件名称与 UV。</li>
@@ -149,22 +149,22 @@
 <li><strong>Animated Java</strong>（id：<code>animated_java</code>，作者 Titus Evans／SnaveSutit）：面更广，用展示实体来做复杂 Java 动画，适合做会动的雕塑与演出，不等同于普通手持物品帧动画。</li>
 </ul>
 <p>它们的共同提醒是：<strong>动画是资源包 + 数据包（有时还有你的模组）的合作成果</strong>，不是点一下导出 JSON 就自己动。装什么、哪些版本能配合，见下一站<a href="plugins.html">插件图鉴</a>。</p>
-<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方 Formats、Overview &amp; Tips；Minecraft Java 1.21.4 发布说明（资源包格式 46）；官方插件索引的描述。案例与配色为原创教学示例。核对日期：2026-12-26。</p></aside>
+<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方《模型格式》《总览与技巧》；Minecraft Java 1.21.4 发行说明（资源包格式 46）；官方插件索引的描述。案例与配色为原创教学示例。核对日期：2026-12-26。</p></aside>
 
       </article>
-      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · Official sources</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench · Formats</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench · Overview & Tips</a><a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4" target="_blank" rel="noopener noreferrer">Minecraft Java 1.21.4 发布说明（资源包 46）</a></div></aside>
+      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · 官方与社区资料</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench 官方文档 · 模型格式</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench 官方盘点 · 总览与技巧</a><a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4" target="_blank" rel="noopener noreferrer">Minecraft Java 1.21.4 发行说明（资源包格式 46）</a></div></aside>
 <nav class="doc-pager" aria-label="章节翻页"><a class="pager-card pager-card--prev" href="block.html" rel="prev"><span class="pager-card__kicker">← 上一篇 · 第 02 帖</span><span class="pager-card__meta">入门 · 约 8 分钟</span><strong>方块建模：捏亮一盏苔藓灯</strong></a><a class="pager-card pager-card--next" href="texture.html" rel="next"><span class="pager-card__kicker">下一篇 · 第 04 帖 →</span><span class="pager-card__meta">入门 · 约 10 分钟</span><strong>UV 与像素贴图：让每个像素落在正确的位置</strong></a></nav>
     </main>
-<aside class="toc" aria-label="本页目录"><p class="toc__label">On this page · 本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#先选路线纸片还是雕塑" data-toc-link>先选路线：纸片还是雕塑？</a></li>
+<aside class="toc" aria-label="本页目录"><p class="toc__label">本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#先选路线纸片还是雕塑" data-toc-link>先选路线：纸片还是雕塑？</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#路线-a2d-图标物品十分钟完成第一条闭环" data-toc-link>路线 A：2D 图标物品，十分钟完成第一条闭环</a></li>
 <li class="toc__item toc__item--h3"><a class="toc__link" href="#1-画一张好认的图标" data-toc-link>1. 画一张好认的图标</a></li>
 <li class="toc__item toc__item--h3"><a class="toc__link" href="#2-让模型只引用贴图" data-toc-link>2. 让模型只引用贴图</a></li>
 <li class="toc__item toc__item--h3"><a class="toc__link" href="#3-1214-别忘了物品定义" data-toc-link>3. 1.21.4+ 别忘了物品定义</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#路线-b捏一把-3d-的翠羽短刃" data-toc-link>路线 B：捏一把 3D 的翠羽短刃</a></li>
 <li class="toc__item toc__item--h3"><a class="toc__link" href="#1-建立项目与结构草图" data-toc-link>1. 建立项目与结构草图</a></li>
-<li class="toc__item toc__item--h3"><a class="toc__link" href="#2-用-per-face-uv-安排每个面" data-toc-link>2. 用 Per-face UV 安排每个面</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#2-用逐面-uv-安排每个面" data-toc-link>2. 用逐面 UV 安排每个面</a></li>
 <li class="toc__item toc__item--h3"><a class="toc__link" href="#3-给正面设计一束刃光" data-toc-link>3. 给正面设计一束「刃光」</a></li>
-<li class="toc__item toc__item--h2"><a class="toc__link" href="#在-display-模式里让它们真的像物品" data-toc-link>在 Display 模式里，让它们真的像物品</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#在显示调整模式里让它们真的像物品" data-toc-link>在显示调整模式里，让它们真的像物品</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#保存与导出检查表" data-toc-link>保存与导出检查表</a></li>
 <li class="toc__item toc__item--h2"><a class="toc__link" href="#想要活的物品模块化的展示动画" data-toc-link>想要「活」的物品？模块化的展示动画</a></li></ul><a class="toc__top" href="#top">↑ 回到页面顶部</a></aside>
   </div>
@@ -177,7 +177,7 @@
         <p class="footer__blurb">把建模的笨功夫，整理成能顺手翻的笔记。关于 Java 方块、物品、贴图，还有那些让编辑器更好玩的小工具。<br>愿你的下一件作品，既有像素的分寸，也有自己的脾气。</p>
         <p class="footer__stamp"><i></i> 笔记校对 · 2026-12-26 · Blockbench 5.2.4</p>
       </div>
-      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · Display 视角</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · 显示调整</a></li></ul></div>
       <div class="footer-col"><p class="footer-col__title">官方与延伸</p><ul><li><a href="https://blockbench.net/" target="_blank" rel="noopener noreferrer">Blockbench 官网<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/downloads" target="_blank" rel="noopener noreferrer">下载最新版本<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/wiki/" target="_blank" rel="noopener noreferrer">使用手册与 Wiki<span class="ext">↗</span></a></li><li><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方 plugins.json<span class="ext">↗</span></a></li><li><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">本站 GitHub 仓库<span class="ext">↗</span></a></li></ul></div>
     </div>
     <div class="footer__bottom">
@@ -190,9 +190,9 @@
 <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">
   <div class="search-panel">
     <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>
-    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
-    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 113 节可搜</span></div>
-    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="Display">Display</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、显示调整、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
+    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 126 节可搜</span></div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="显示调整">显示调整</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
     <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>
   </div>
 </dialog>

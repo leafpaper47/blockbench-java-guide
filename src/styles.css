@@ -420,7 +420,6 @@ body.nav-open .menu-toggle .icon-close { display: block; }
 .callout__title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 5px; color: var(--callout-ink); font-family: var(--font-sans); font-size: .84rem; font-weight: 700; letter-spacing: .03em; line-height: 1.6; }
 .callout__icon { display: inline-grid; place-items: center; width: 21px; height: 21px; flex: none; border-radius: 4px; background: var(--callout-accent); color: var(--paper-raised); font-family: var(--font-mono); font-size: .78rem; font-weight: 800; line-height: 1; }
 [data-theme="dark"] .callout__icon { color: #0e1c18; }
-.callout__en { margin-left: 3px; font-family: var(--font-mono); font-size: .63rem; letter-spacing: .12em; text-transform: uppercase; opacity: .74; }
 .callout__body { color: var(--ink-soft); font-size: .94rem; line-height: 1.88; }
 .callout__body > :first-child { margin-top: 0; }
 .callout__body > :last-child { margin-bottom: 0; }

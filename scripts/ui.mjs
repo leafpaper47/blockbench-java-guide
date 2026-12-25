@@ -84,12 +84,12 @@ export function footerHtml() {
 }
 
 export function searchDialogHtml(totalSections) {
-  const chips = ["UV", "Display", "Palette Swap", "紫黑格", "资源包", "动画"].map(word => '<button type="button" class="search-chip" data-search-chip="' + word + '">' + word + "</button>").join("");
+  const chips = ["UV", "显示调整", "Palette Swap", "紫黑格", "资源包", "动画"].map(word => '<button type="button" class="search-chip" data-search-chip="' + word + '">' + word + "</button>").join("");
   return [
     '<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">',
     '  <div class="search-panel">',
     '    <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>',
-    '    <div class="search-field">' + icons.search + '<input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>',
+    '    <div class="search-field">' + icons.search + '<input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、显示调整、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>',
     '    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 ' + totalSections + ' 节可搜</span></div>',
     '    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips">' + chips + "</div></div></div>",
     '    <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>',

@@ -18,11 +18,11 @@ export function slugify(text) {
 }
 
 const ALERTS = {
-  NOTE: { cls: "note", icon: "i", zh: "旁注", en: "NOTE" },
-  TIP: { cls: "tip", icon: "✦", zh: "小窍门", en: "TIP" },
-  WARNING: { cls: "warn", icon: "!", zh: "当心", en: "WARNING" },
-  IMPORTANT: { cls: "warn", icon: "!", zh: "重要", en: "IMPORTANT" },
-  CAUTION: { cls: "warn", icon: "!", zh: "当心", en: "CAUTION" },
+  NOTE: { cls: "note", icon: "ⓘ", zh: "旁注" },
+  TIP: { cls: "tip", icon: "✦", zh: "小窍门" },
+  WARNING: { cls: "warn", icon: "!", zh: "当心" },
+  IMPORTANT: { cls: "warn", icon: "!", zh: "重要" },
+  CAUTION: { cls: "warn", icon: "!", zh: "当心" },
 };
 
 const COPY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg>';
@@ -60,7 +60,7 @@ export function renderMarkdown(markdown, options = {}) {
       if (alert) {
         const meta = ALERTS[alert[1]];
         inner = inner.slice(alert[0].length);
-        return '<aside class="callout callout--' + meta.cls + '" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">' + meta.icon + '</span>' + meta.zh + '<span class="callout__en">' + meta.en + '</span></div><div class="callout__body">' + inner + "</div></aside>\n";
+        return '<aside class="callout callout--' + meta.cls + '" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">' + meta.icon + '</span>' + meta.zh + '</div><div class="callout__body">' + inner + "</div></aside>\n";
       }
       if (inner.includes("本页依据")) return '<aside class="basis-note">' + inner + "</aside>\n";
       if (!leadDone) { leadDone = true; return '<div class="lead">' + inner + "</div>\n"; }
@@ -72,7 +72,7 @@ export function renderMarkdown(markdown, options = {}) {
       const known = lang && lang !== "text" && hljs.getLanguage(lang);
       const highlighted = known ? hljs.highlight(raw, { language: lang, ignoreIllegals: true }).value : escapeHtml(raw);
       const safeLang = escapeHtml(lang.replace(/[^a-z0-9-]/gi, "") || "text");
-      const label = lang === "json" ? "JSON" : lang === "text" ? "PLAIN TEXT" : lang.toUpperCase();
+      const label = lang === "json" ? "JSON" : lang === "text" ? "纯文本" : lang.toUpperCase();
       return '<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">' + escapeHtml(label) + '</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码">' + COPY_ICON + '<span>复制</span></button></div><pre tabindex="0" aria-label="' + escapeHtml(label) + '代码块"><code class="hljs language-' + safeLang + '">' + highlighted + "</code></pre></div>\n";
     },
     table(token) {

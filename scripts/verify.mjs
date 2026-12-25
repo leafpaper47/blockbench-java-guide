@@ -67,6 +67,7 @@ try {
       titleBox: title ? { left: title.getBoundingClientRect().left, right: title.getBoundingClientRect().right } : null,
       artBox: art ? { left: art.getBoundingClientRect().left, right: art.getBoundingClientRect().right } : null,
       mobileToggle: qa("[data-nav-toggle]").length,
+      modeLabels: qa(".mode-btn").map(b => b.textContent.trim()),
       h1Size: title ? getComputedStyle(title).fontSize : "",
     };
   });
@@ -80,14 +81,15 @@ try {
   check(home.footerMark === "38x38", "页脚像素标记有明确尺寸 38×38");
   check(home.titleBox && home.titleBox.right < home.artBox.left, "Hero 文案与原创插画分栏不重叠");
   check(home.mobileToggle === 0, "首页不显示无对应侧栏的目录按钮");
+  check(home.modeLabels.join(",") === "纹理,实体,线框", "首页三种显示方式按钮使用官方中文标签");
 
-  const modes = [{ mode: "solid", caption: "Solid · 纯色体块" }, { mode: "wireframe", caption: "Wireframe · 线框结构" }, { mode: "textured", caption: "Textured · 贴图与材质" }];
+  const modes = [{ mode: "solid", caption: "实体 · 纯色体块" }, { mode: "wireframe", caption: "线框 · 结构轮廓" }, { mode: "textured", caption: "纹理 · 贴图与材质" }];
   for (const step of modes) {
     await page.locator('.mode-btn[data-mode="' + step.mode + '"]').click();
     const stateAfter = await page.evaluate(() => ({ mode: document.getElementById("hero-stage").dataset.mode, caption: document.querySelector("[data-mode-caption]").textContent.trim(), pressed: Array.from(document.querySelectorAll(".mode-btn")).filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.mode), topFill: getComputedStyle(document.querySelector("#hero-stage .art-face.v-top")).fill }));
     check(stateAfter.mode === step.mode && stateAfter.caption === step.caption && stateAfter.pressed.join() === step.mode, "模型显示方式切换：" + step.caption);
-    if (step.mode === "solid") check(stateAfter.topFill === "rgb(145, 205, 177)", "Solid 模式实际改为纯色填充");
-    if (step.mode === "wireframe") check(stateAfter.topFill.includes("146, 222, 197"), "Wireframe 模式实际切换为线框填充");
+    if (step.mode === "solid") check(stateAfter.topFill === "rgb(145, 205, 177)", "实体模式实际改为纯色填充");
+    if (step.mode === "wireframe") check(stateAfter.topFill.includes("146, 222, 197"), "线框模式实际切换为线框填充");
   }
   await shot(page, "desktop-home.png");
   await fullShot(page, "desktop-home-full.png");
@@ -196,8 +198,8 @@ try {
   check(await page.evaluate(() => Math.abs(Number((document.querySelector(".reading-progress").style.transform.match(/scaleX\(([^)]+)\)/) || [9, 9])[1])) < 0.0001 && document.querySelector(".toc__link.is-active").textContent.trim() === document.querySelector(".toc__link").textContent.trim()), "回到顶部后进度归零、目录高亮回到第一节");
 
   await page.locator("[data-search-open]").click(); await page.waitForFunction(() => document.getElementById("search-dialog").open);
-  await input.fill("Display");
-  check((await page.locator("#search-results .search-result").count()) > 0, "在文档页搜索 Display 同样命中");
+  await input.fill("显示调整");
+  check((await page.locator("#search-results .search-result").count()) > 0, "在文档页搜索「显示调整」同样命中");
   await input.press("Escape"); await pause(page, 120);
   console.log("    after Escape → " + JSON.stringify(await page.evaluate(() => ({ open: document.getElementById("search-dialog").open, bodyLocked: document.body.classList.contains("search-open"), returnValue: document.getElementById("search-dialog").returnValue, active: document.activeElement.id }))));
   check(await page.evaluate(() => !document.getElementById("search-dialog").open && !document.body.classList.contains("search-open")), "Esc 关闭搜索并恢复页面滚动");
@@ -217,6 +219,38 @@ try {
     check(rendered.h2 >= 5 && rendered.anchorsWithIds === rendered.toc && rendered.refs >= 1 && rendered.prevNext >= 1, pageInfo.chapter + " · 标题锚点(" + rendered.toc + ")、参考资料与翻页完整");
     check(rendered.overflow <= 1 && rendered.links > 3, pageInfo.chapter + " · 正文链接与桌面布局无溢出");
   }
+
+  console.log("\n[Desktop · expanded field tips]");
+  await page.goto(base + "/tips.html", { waitUntil: "load" }); await pause(page, 300);
+  const tips = await page.evaluate(() => {
+    const q = selector => document.querySelector(selector);
+    const qa = selector => Array.from(document.querySelectorAll(selector));
+    const text = q(".doc-article").innerText.replace(/\s+/g, " ");
+    const required = ["动作控制", "仅显示所选项", "分组元素", "顶点捕捉", "按住 Alt", "屏幕空间画笔", "按住 Shift", "镜像绘画", "锁定 Alpha 通道", "明晰模式", "拾色器工具切换", "Windows Ink", "math.random(-30, 30)"];
+    return { title: document.title, h1: q(".doc-title").textContent.trim(), h2: qa(".doc-article h2").length, h3: qa(".doc-article h3").length, toc: qa(".toc__link").length, tocVisible: q(".toc").getBoundingClientRect().width > 0,
+      missing: required.filter(term => !text.includes(term)), stale: ["Action Control", "Box UV", "Per-face UV", "PLAIN TEXT"].filter(term => text.includes(term)),
+      calloutGhost: qa(".callout__en").length, calloutTitles: qa(".callout__title").map(el => el.innerText.replace(/\s+/g, " ").trim()), langs: qa(".code-block__lang").map(el => el.textContent.trim()),
+      refs: qa(".doc-refs__links a").map(a => a.textContent.trim()), tables: qa(".table-wrap").map(el => ({ sw: el.scrollWidth, cw: el.clientWidth, rows: el.querySelectorAll("tbody tr").length })), pres: qa(".code-block pre").map(el => ({ sw: el.scrollWidth, cw: el.clientWidth })),
+      overflow: document.documentElement.scrollWidth - window.innerWidth, textLen: q(".doc-article").innerText.length, searchable: window.BLOCK_NOTES_INDEX.sections.filter(section => section.p === "tips").length, tocScroll: (() => { const box = q(".toc").getBoundingClientRect(); return { client: q(".toc").clientHeight, scroll: q(".toc").scrollHeight, top: Math.round(box.top), bottom: Math.round(box.bottom), overflowY: getComputedStyle(q(".toc")).overflowY }; })() };
+  });
+  console.log("    " + JSON.stringify(tips));
+  check(tips.title.includes("高手效率手册") && tips.title.endsWith("方块手帖") && tips.textLen > 7000 && tips.overflow <= 1, "扩写的小技巧成为独立可读长文档，无桌面溢出");
+  check(tips.h2 >= 8 && tips.h3 >= 14 && tips.tocVisible && tips.toc === tips.h2 + tips.h3, "八大主题与三级目录全部渲染为锚点 (" + tips.toc + " 项)");
+  check(tips.missing.length === 0, "新收录技巧实际呈现：动作控制、选择、顶点捕捉、屏幕画笔、参考蓝图等" + (tips.missing.length ? "；缺少 " + tips.missing.join("、") : ""));
+  check(tips.stale.length === 0 && tips.calloutGhost === 0 && tips.calloutTitles.some(title => title.includes("小窍门")) && tips.calloutTitles.some(title => title.includes("旁注")), "提示框不再附英文 NOTE/TIP/WARNING，旧英文界面词未回潮");
+  check(tips.langs.length >= 1 && tips.langs.every(label => label === "纯文本") && tips.pres.length === 1, "巡检代码块的语言标签为中文「纯文本」并配复制按钮");
+  check(tips.tables.length === 1 && tips.tables[0].rows === 7 && tips.tables[0].cw > 500, "视角速查表完整渲染七项操作");
+  check(tips.refs.length === 9 && tips.refs.every(label => /[\u4e00-\u9fff]/.test(label)), "页底九条资料来源用中文概述，同时保留直达原帖的链接");
+  check(tips.searchable >= 24, "离线索引收录扩写后的全部小技巧分节 (" + tips.searchable + " 节)");
+  check(tips.tocScroll.scroll > tips.tocScroll.client && tips.tocScroll.overflowY === "auto" && tips.tocScroll.top >= 110 && tips.tocScroll.bottom <= 1000, "超长三级目录限高在视口内并可独立滚动，不遮挡正文或页脚");
+  await shot(page, "desktop-tips.png");
+  await page.locator(".table-wrap").first().scrollIntoViewIfNeeded(); await pause(page, 180);
+  await shot(page, "desktop-tips-table.png");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await pause(page, 320);
+  const tipTocEnd = await page.evaluate(() => { const toc = document.querySelector(".toc"); const active = toc.querySelector(".toc__link.is-active"); const box = toc.getBoundingClientRect(); const linkBox = active.getBoundingClientRect(); return { activeText: active.textContent.trim(), lastText: Array.from(toc.querySelectorAll(".toc__link")).at(-1).textContent.trim(), aria: active.getAttribute("aria-current"), scrollTop: toc.scrollTop, client: toc.clientHeight, scroll: toc.scrollHeight, linkTop: Math.round(linkBox.top), linkBottom: Math.round(linkBox.bottom), boxTop: Math.round(box.top), boxBottom: Math.round(box.bottom), visible: linkBox.top >= box.top - 1 && linkBox.bottom <= box.bottom + 1 }; });
+  console.log("    bottom TOC → " + JSON.stringify(tipTocEnd));
+  check(tipTocEnd.activeText === tipTocEnd.lastText && tipTocEnd.aria === "location" && tipTocEnd.scrollTop > 0 && tipTocEnd.visible, "滚到长页末尾时当前目录项在可滚目录栏中自动滚入可见范围");
+  await shot(page, "desktop-tips-bottom.png");
   check(runtime.length === 0, "桌面端所有页面无运行时异常/控制台错误/请求失败" + (runtime.length ? " → " + runtime.join(" ; ") : ""));
   if (runtime.length) console.log(runtime);
   await context.close();
@@ -259,13 +293,31 @@ try {
   check(!navClosed.open && navClosed.expanded === "false" && navClosed.visibility === "hidden" && navClosed.focused, "关闭抽屉后侧栏隐藏、焦点归还目录按钮");
   await mp.locator("[data-search-open]").first().tap();
   await mp.waitForFunction(() => document.getElementById("search-dialog").open);
-  await mp.locator("#search-input").fill("Display"); await pause(mp, 100);
+  await mp.locator("#search-input").fill("显示调整"); await pause(mp, 100);
   const mobileSearch = await mp.evaluate(() => { const box = document.querySelector(".search-dialog").getBoundingClientRect(); return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: innerWidth, height: innerHeight, results: document.querySelectorAll(".search-result").length, inputVisible: document.querySelector(".search-input").getBoundingClientRect().width > 100 }; });
   console.log("    search → " + JSON.stringify(mobileSearch));
   check(mobileSearch.results > 0 && mobileSearch.left >= 0 && mobileSearch.right <= 390 && mobileSearch.bottom <= 844, "手机端搜索框完整显示在视口内并返回结果");
   await shot(mp, "mobile-search.png");
   await mp.locator("#search-input").press("Escape"); await pause(mp, 120);
   check(!(await mp.evaluate(() => document.getElementById("search-dialog").open)), "手机端 Esc/键盘关闭搜索框可恢复页面");
+
+  console.log("\n[Mobile · expanded field tips]");
+  await mp.goto(base + "/tips.html", { waitUntil: "load" }); await pause(mp, 280);
+  const mobileTips = await mp.evaluate(() => {
+    const qa = selector => Array.from(document.querySelectorAll(selector));
+    return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, h1: document.querySelector(".doc-title").textContent.trim(), toggleDisplay: getComputedStyle(document.querySelector("[data-nav-toggle]")).display, tocDisplay: getComputedStyle(document.querySelector(".toc")).display,
+      tables: qa(".table-wrap").map(el => ({ sw: el.scrollWidth, cw: el.clientWidth, left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right })), pres: qa(".code-block pre").map(el => ({ sw: el.scrollWidth, cw: el.clientWidth })), ghost: qa(".callout__en").length, labels: qa(".callout__title").map(el => el.innerText.replace(/\s+/g, " ").trim()), lang: document.querySelector(".code-block__lang").textContent.trim(), paragraphs: qa(".doc-article p").length };
+  });
+  console.log("    " + JSON.stringify(mobileTips));
+  check(mobileTips.h1.includes("高手效率手册") && mobileTips.width === 390 && mobileTips.scrollWidth <= 391, "手机端小技巧长页无页面级横向溢出 (" + mobileTips.scrollWidth + "/390)");
+  check(mobileTips.toggleDisplay !== "none" && mobileTips.tocDisplay === "none", "手机端保留章节抽屉入口，长目录不挤压正文");
+  check(mobileTips.tables.length === 1 && mobileTips.tables[0].cw > 300 && mobileTips.tables[0].cw < 390 && mobileTips.tables[0].sw > mobileTips.tables[0].cw && mobileTips.tables[0].left >= 0 && mobileTips.tables[0].right <= 390, "三列速查表保留可读宽度，仅在自身容器横向滚动");
+  check(mobileTips.pres.length === 1 && mobileTips.pres[0].cw > 200 && mobileTips.pres[0].sw > mobileTips.pres[0].cw, "巡检清单在自身代码框内横向滚动，长行不撑破手机正文");
+  check(mobileTips.ghost === 0 && mobileTips.lang === "纯文本" && mobileTips.labels.length >= 2 && mobileTips.labels.every(label => /[\u4e00-\u9fff]/.test(label) && !/\b(?:NOTE|TIP|WARNING|IMPORTANT|CAUTION|PLAIN TEXT)\b/.test(label)), "手机端提示与代码语言标签无残留英文角标");
+  await mp.evaluate(() => window.scrollTo(0, 0)); await pause(mp, 150);
+  await shot(mp, "mobile-tips.png");
+  await mp.locator(".table-wrap").first().scrollIntoViewIfNeeded(); await pause(mp, 180);
+  await shot(mp, "mobile-tips-table.png");
   check(mobileRuntime.length === 0, "手机端无运行时异常/控制台错误/请求失败" + (mobileRuntime.length ? " → " + mobileRuntime.join(" ; ") : ""));
   await mobile.close();
 

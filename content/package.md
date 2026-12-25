@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | **源文件** `.bbmodel` | 保存你的立方体、UV、动画与项目设置，供 Blockbench 再次打开 | 放在工程或你的素材仓库里，**不放进**游戏资源包 |
 | **物品定义** | 告诉游戏「这个物品 ID 最终显示哪个模型」；1.21.4+ 才独立成层 | `assets/jadeblade/items/jade_blade.json` |
-| **模型 JSON** | 描述几何、父模型、贴图引用与 Display 变换 | `assets/jadeblade/models/item/jade_blade.json` |
+| **模型 JSON** | 描述几何、父模型、贴图引用与显示变换 | `assets/jadeblade/models/item/jade_blade.json` |
 | **贴图 PNG** | 模型真正画在表面上的像素 | `assets/jadeblade/textures/item/jade_blade.png` |
 
 本文沿用[物品建模](item.html)的两个演示：2D 图标版本 `jadeblade:jade_blade_icon`，以及 3D 短刃版本 `jadeblade:jade_blade`。下面给出一份兼容 **Minecraft Java 1.21.4**（资源包格式 46）的完整目录蓝图。
@@ -41,7 +41,7 @@ jade-pack/
 
 ## 三层路径：把冒号读成目录
 
-Blockbench 导出里常见 `jadeblade:item/jade_blade_icon` 这样的写法。冒号左边是 **命名空间（namespace）**，右边是资源路径。对应关系非常固定：
+Blockbench 导出里常见 `jadeblade:item/jade_blade_icon` 这样的写法。冒号左边是**命名空间**，右边是资源路径。对应关系非常固定：
 
 ```text
 模型引用 jadeblade:item/jade_blade_icon
@@ -117,7 +117,7 @@ Blockbench 导出里常见 `jadeblade:item/jade_blade_icon` 这样的写法。�
 
 它保存为 `assets/jadeblade/models/item/jade_blade_icon.json`。`layer0` 指向同一命名空间 `textures/item/jade_blade_icon.png`。若做的是工具类手持物品，`item/handheld` 提供原版工具的持握预设；普通平面图标可用 `item/generated`。父模型名可以带 `minecraft:` 前缀，也可以省略，两种写法指向同一个原版父模型。
 
-**3D 短刃**通常会带有 `elements`、`textures`，以及你在 Display 模式里调出的 `display`。它保存为 `assets/jadeblade/models/item/jade_blade.json`。模型里的 `textures` 引用必须和你导出的 PNG 文件名一致，例如引用 `jadeblade:item/jade_blade` 就应找到 `textures/item/jade_blade.png`；若你的工程用多张贴图，就逐个核对每个键对应的 PNG 是否都复制进了包里。
+**3D 短刃**通常会带有 `elements`、`textures`，以及你在显示调整模式里调出的 `display`。它保存为 `assets/jadeblade/models/item/jade_blade.json`。模型里的 `textures` 引用必须和你导出的 PNG 文件名一致，例如引用 `jadeblade:item/jade_blade` 就应找到 `textures/item/jade_blade.png`；若你的工程用多张贴图，就逐个核对每个键对应的 PNG 是否都复制进了包里。
 
 > [!TIP]
 > **直接导出的 JSON 优先，不要用手抄示例去猜你的模型。** 本书的代码块是干净的教学展示。真实导出的文件可能多出 `credit`、`texture_size` 等字段，也可能按工程名生成贴图引用。以导出物为准，只做必要的路径修正。
@@ -141,8 +141,8 @@ Blockbench 导出里常见 `jadeblade:item/jade_blade_icon` 这样的写法。�
 | 物品显示紫黑格 | 模型引用、PNG 路径或文件名大小写不一致 | 从模型 `textures` 逐个反查文件 |
 | 模型加载了，但变成很奇怪的小图标 | 物品定义指向了 2D 模型而不是想要的 3D 模型；或反过来 | 检查 `items/` 里 `model` 的值 |
 | 改完游戏里仍是旧样子 | 资源包没有真正启用、旧版本包也启用并覆盖、或未重载 | 调整包优先级，重载并单独测试 |
-| 模型在物品栏正常，拿在手里巨大／飘走 | 不是目录问题，是 Display 或父模型预设 | 回到 [Display 与手持视角](display.html) 逐场景调 |
+| 模型在物品栏正常，拿在手里巨大／飘走 | 不是目录问题，是显示调整或父级模型预设 | 回到[显示调整与手持视角](display.html)逐场景调 |
 
 最后记住保存两份：**`.bbmodel` 是可继续编辑的草稿本，资源包是交给游戏的成品。** 导出后重新开一个干净项目导入 JSON 复查，是发现自己漏了哪个部件或哪张贴图的好办法。
 
-> **本页依据**：Minecraft Java 1.21.4 发布说明（资源包格式 46、客户端物品定义从模型中分离）、Blockbench 官方 Formats。覆盖钻石剑仅是临时测试方法示例。核对日期：2026-12-26。
+> **本页依据**：Minecraft Java 1.21.4 发布说明（资源包格式 46、客户端物品定义从模型中分离）、Blockbench 官方《模型格式》。覆盖钻石剑仅是临时测试方法示例。核对日期：2026-12-26。
