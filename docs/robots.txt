@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leafpaper47.github.io/blockbench-java-guide/sitemap.xml

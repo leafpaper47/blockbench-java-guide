@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4eedf">
+  <meta name="description" content="物品在 GUI、地面和手里为什么长得不一样？逐项拆开 display 变换。">
+  <meta name="author" content="小叶纸LP">
+  <title>Display 与手持视角：让同一件物品处处得体 · 方块手帖</title>
+  <link rel="canonical" href="https://leafpaper47.github.io/blockbench-java-guidedisplay.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="方块手帖">
+  <meta property="og:title" content="Display 与手持视角：让同一件物品处处得体 · 方块手帖">
+  <meta property="og:description" content="物品在 GUI、地面和手里为什么长得不一样？逐项拆开 display 变换。">
+  <meta property="og:url" content="https://leafpaper47.github.io/blockbench-java-guidedisplay.html">
+  <meta name="twitter:card" content="summary">
+  <!-- Theme boot runs before first paint so the saved choice never flashes. -->
+  <script>(function(){try{var saved=localStorage.getItem("blocknotes-theme");var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+</head>
+<body id="top" class="page-doc page-display">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="方块手帖 · 返回首页"><svg class="pixel-mark brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><span class="brand__text"><span class="brand__name">方块手帖</span><span class="brand__en">BLOCK NOTES</span></span></a>
+    <nav class="header__nav" aria-label="主导航"><a href="index.html">首页</a><a href="start.html">上手</a><a href="display.html" aria-current="true">进阶</a><a href="plugins.html">玩法</a></nav>
+    <div class="header__actions">
+      <button class="search-trigger" type="button" aria-label="搜索文档" aria-haspopup="dialog" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><span class="search-trigger__label">搜索</span><kbd class="search-trigger__key">Ctrl K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A8.7 8.7 0 0 1 9.8 3.2a8.7 8.7 0 1 0 11 11Z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar" data-nav-toggle><svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs-shell" style="--chapter-accent:#b9d65c">
+<aside class="sidebar" id="sidebar" aria-label="章节目录">
+  <div class="sidebar__inner">
+    <button class="icon-btn sidebar__close" type="button" aria-label="关闭章节目录" data-nav-close><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sidebar__top"><p class="side-kicker">FIELD INDEX · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
+<div class="side-group"><p class="side-group__label"><strong>入门</strong><span class="side-group__rule"></span><span>01 / 04 节</span></p><ul class="side-links"><li><a class="side-link" href="start.html"><span class="side-link__num">01</span><span>选型与准备</span></a></li><li><a class="side-link" href="block.html"><span class="side-link__num">02</span><span>方块：捏出第一块</span></a></li><li><a class="side-link" href="item.html"><span class="side-link__num">03</span><span>物品：从 2D 到 3D</span></a></li><li><a class="side-link" href="texture.html"><span class="side-link__num">04</span><span>UV 与像素贴图</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link is-active" href="display.html" aria-current="page"><span class="side-link__num">05</span><span>Display 与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>拓展</strong><span class="side-group__rule"></span><span>03 / 02 节</span></p><ul class="side-links"><li><a class="side-link" href="plugins.html"><span class="side-link__num">08</span><span>插件与有趣功能</span></a></li><li><a class="side-link" href="faq.html"><span class="side-link__num">09</span><span>常见问题与排错</span></a></li></ul></div>
+    <div class="sidebar__foot"><div class="side-card"><p class="side-card__title"><i></i>阅读提示</p><p>本篇约 8 分钟读完。示例会随版本演进，请以你的游戏与工具版本为准；发现笔误或更好的做法，欢迎到 <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">GitHub</a> 告诉我。</p></div></div>
+  </div>
+</aside>
+  <div class="sidebar-scrim" data-nav-close aria-hidden="true"></div>
+  <div class="docs-content">
+    <main class="doc-main" id="main-content">
+      <article class="doc-article prose">
+        <header class="doc-hero" data-chapter="05"><div class="doc-hero__meta"><span class="chapter-badge">第 05 帖 · NOTE</span><span class="chapter-group-label">进阶路线 / 进阶</span></div><h1 class="doc-title">Display 与手持视角：让同一件物品处处得体</h1></header>
+<div class="lead"><p>同一把短刃，放在物品栏里要像收藏品，握在手里要像武器，丢在地上要像真的能捡起来。模型没变，变的是它在不同「舞台」上的站位。</p></div>
+<h2 id="为什么模型到了游戏里变大歪了反了">为什么模型到了游戏里「变大、歪了、反了」<a class="heading-anchor" href="#为什么模型到了游戏里变大歪了反了" aria-label="链接到这一节">#</a></h2>
+<p>Blockbench 的 <strong>Display（展示）模式</strong>是专为 Minecraft 方块／物品格式准备的排练厅。你可以切换不同视角场景，实时调整模型在那里的 <strong>Rotation（旋转）／Translation（位移）／Scale（缩放）</strong>。这些设置最终以 <code>display</code> 字段写进模型 JSON，由游戏分别取用。</p>
+<p>Java 物品最常遇到这些场景：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>场景（JSON 键）</th><th>玩家何时看到它</th><th>常见目标</th></tr></thead><tbody><tr><td><code>gui</code></td><td>物品栏、容器 GUI 里的图标</td><td>轮廓完整、第一眼认出是什么，Unit 不顶出格子</td></tr><tr><td><code>ground</code></td><td>被丢在地上或掉落物状态</td><td>平躺或具有落地感，远看仍醒目</td></tr><tr><td><code>fixed</code></td><td>物品展示框、某些展示位置</td><td>正面朝向观众，图案稳定不东倒西歪</td></tr><tr><td><code>thirdperson_righthand</code> / <code>thirdperson_lefthand</code></td><td>别人从第三人称看到你右手／左手的握持</td><td>像被握在手心，刀尖朝前上而不是横穿身体</td></tr><tr><td><code>firstperson_righthand</code> / <code>firstperson_lefthand</code></td><td>你自己的第一人称画面</td><td>大小贴合视野，不遮准星、不穿脸、不只有一条细边</td></tr><tr><td><code>head</code></td><td>戴在头上的物品（如头盔／帽饰）</td><td>位置贴合头部；没这种用途可以不专门调</td></tr></tbody></table></div>
+<p>每种视角有三个变换量，Blockbench 的 Display 面板会以数值输入或拖拽控件的方式交给你：</p>
+<ul>
+<li><strong>Rotation</strong>：绕 X／Y／Z 轴转多少度。让模型侧身、前倾或斜握；</li>
+<li><strong>Translation</strong>：在场景中平移多少。JSON 里通常以 <strong>1/16 方块</strong>为基本单位，小数值变化就会让第一人称的模型挪动明显；</li>
+<li><strong>Scale</strong>：三个轴各自的放大倍数。常见做法是等比缩放，但拉伸某个轴也能修正窄长模型。</li>
+</ul>
+<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">i</span>旁注<span class="callout__en">NOTE</span></div><div class="callout__body">父模型（Parent Model）可能已经预设了一套 Display。例如 2D 工具常用的 <code>item/handheld</code> 就带着原版工具的持握姿势，<code>item/generated</code> 则适合普通平面物品。你选了父模型之后，Display 模式的初始状态不是白纸；不同版本的继承与覆盖方式也可能不同。<strong>最可靠的做法是：以目标版本下 Display 面板的实际预览为准，每个用到的场景都亲自看过。</strong></p></div></aside>
+<h2 id="一次只调一个舞台gui-起步">一次只调一个舞台：GUI 起步<a class="heading-anchor" href="#一次只调一个舞台gui-起步" aria-label="链接到这一节">#</a></h2>
+<p>先做物品栏图标，因为这是玩家看得最多、也最容易验货的地方。</p>
+<ol>
+<li><strong>先保存几何。</strong> Display 不会改变立方体本身大小，只改变它在某场景的呈现。想统一缩小模型，不要跑回 Edit 去把每个部件重新量一遍。</li>
+<li><strong>在 Display 模式选 GUI 场景。</strong> 用 Rotate 让模型轻轻侧身：对竖着的短刃，可试着从类似 <code>rotation: [30, 225, 0]</code> 的起点出发，让正面和一小条侧面同时可见。角度不用背，看着它「站起来」就行。</li>
+<li><strong>调 Scale。</strong> 对于本文约 18 单位高、8–9 单位宽的短刃，<code>scale: [0.5, 0.5, 0.5]</code> 是一个合理的起点；你会看到它整体缩小而不是某个部件单独变短。目标是离格子边缘留有呼吸感，不要撑满。</li>
+<li><strong>用 Translate 居中。</strong> 如果转完发现刃尖碰到上边，先改旋转或整体缩放，再微调位移；不要用位移硬塞一个已经过大的模型。</li>
+<li><strong>关掉面板、切到游戏式预览再看一次。</strong> 编辑面板会显示网格与辅助线，真实效果要回到纯净预览里判断。</li>
+</ol>
+<p>下面是一段可行的 GUI 单场景示例，展示 JSON 的结构。<strong>数值只是起点，不是万能配方</strong>；不同尺寸、不同父模型得到的观感不同：</p>
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">JSON</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg><span>复制</span></button></div><pre tabindex="0" aria-label="JSON代码块"><code class="hljs language-json"><span class="hljs-attr">&quot;gui&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;rotation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">30</span><span class="hljs-punctuation">,</span> <span class="hljs-number">225</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;translation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;scale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>注意：独立的 JSON 键值对片段不能单独构成完整模型文件，它应位于模型的 <code>&quot;display&quot;: { ... }</code> 对象中。实际交付请让 Blockbench 导出完整文件。</p>
+<h2 id="第三人称别人眼中的握持">第三人称：别人眼中的握持<a class="heading-anchor" href="#第三人称别人眼中的握持" aria-label="链接到这一节">#</a></h2>
+<p>切到 <strong>Third Person Right Hand</strong>。你不再是物品栏里的收藏家，而是一个正在跑动、挥手的玩家。</p>
+<ul>
+<li>握柄应该看起来落在手心里，刃尖指向前上方或侧上方，而不是从掌心横插过去。</li>
+<li>若你的模型以 <code>item/handheld</code> 为父模型，会继承原版工具的四组持握预设；竖直的 3D 短刃通常只需少量调整，甚至一开始就挺像样。若模型严重穿模，不要急着大骂父模型，先确认你的刃身沿哪个轴生长：竖着长（沿 Y）与横着长（沿 X）需要完全不同的旋转。</li>
+<li>检查挥动／跑动时的观感：第三人称下模型会随手部动画摆动，过长的刃尖可能扫到屏幕或感觉戳进地面。短刃是相对安全的选择。</li>
+<li><strong>左右手分别检查。</strong> JSON 里右手和左手是两个独立键，预设中常见 Y 轴角度互为相反数之类的镜像做法，但不是自动等价。只有右手好看、左手像反握并不能交付。</li>
+</ul>
+<p>一个简化理解：若父模型给出右手旋转 <code>[0, -90, 55]</code> 一类的姿势，左手通常需要把 yaw 的符号反过来，并检查 warp 后是否仍以刀尖朝上。<strong>不要背数字，认握柄在手里、刃尖往哪儿。</strong></p>
+<h2 id="第一人称离镜头最近的舞台">第一人称：离镜头最近的舞台<a class="heading-anchor" href="#第一人称离镜头最近的舞台" aria-label="链接到这一节">#</a></h2>
+<p>切换 <strong>First Person Right Hand</strong>。这是物品最容易「翻车」的地方：第三人称里很帅的大模型，可能在这里占满半个屏幕，或者因为太薄而只剩一道绿光。逐项排查：</p>
+<ol>
+<li><strong>太大还是只是太近？</strong> 如果整个屏幕被遮住，先看 Scale 是否过大；如果大小尚可却只露出一个角，多半是 Translation 让它太靠近摄像机。沿 Z 轴回退一点通常比无限缩小更有效。</li>
+<li><strong>挡住准星。</strong> 向右下或侧边平移，让出画面中心；不要为了看清物品而让玩家看不见自己在瞄哪儿。</li>
+<li><strong>太薄／消失。</strong> 刃身只有 1 单位厚，从边缘看可能像一条线。第一人称需要一个能读出正面的角度。如果面只剩单侧可见，请回到 Edit 给刀刃留足厚度，或者用 <strong>Double Sided Cubes</strong>（id：<code>double_sided_cubes</code>，作者 SnaveSutit）生成反面副本，让 Java 渲染时两侧可见；不要只靠调角度硬救一个单面片。</li>
+<li><strong>左右手。</strong> <code>firstperson_lefthand</code> 单独调；很多预设中右手的位移是正值，左手需要镜像位置，否则左手的武器会漂在视野外。</li>
+</ol>
+<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门<span class="callout__en">TIP</span></div><div class="callout__body">第一人称的模型非常贴近镜头。一个能省时间的顺序是：先在第三人称把<strong>旋转</strong>调顺，再切第一人称只改<strong>平移与缩放</strong>。因为两个舞台的握姿大方向应当一致，换场时别把所有轴都推倒重来。</p></div></aside>
+<h2 id="ground-与-fixed躺着和挂着">Ground 与 Fixed：躺着和挂着<a class="heading-anchor" href="#ground-与-fixed躺着和挂着" aria-label="链接到这一节">#</a></h2>
+<p><strong>Ground</strong> 是掉落物。此时模型会自动缓慢旋转，因此不要只在一个角度好看：转一圈看四个方向，确认底面不会露出未上色的白贴图。竖直的短刃可以躺平（例如绕 Z 轴转 90°），<code>scale</code> 常用 0.5 左右作为起点，再用位移让它贴近地面；不要悬空太高。若地面上的刃很细，考虑让它在横放时宽度仍能被看见。</p>
+<p><strong>Fixed</strong> 是展示框等固定陈列。它没有掉落物那种小幅度浮动旋转，常需要更正面的角度与较小的缩放。对本文短刃，可以直接保持竖直，尝试 <code>rotation: [0, 0, 0]</code>、<code>scale: [0.5, 0.5, 0.5]</code>，检查刃身是否超出展示框视觉范围。物品展示框里背景会比较杂，清晰的大轮廓比高光细节更重要。</p>
+<p><strong>Head</strong> 只有在你真的要做帽饰、头饰等物品时才重点调。调之前确认目标版本与装备槽允许这样显示；不要把一个普通武器调到头上然后期待游戏自动戴上。</p>
+<h2 id="一张实战调参路线">一张实战调参路线<a class="heading-anchor" href="#一张实战调参路线" aria-label="链接到这一节">#</a></h2>
+<p>以<a href="item.html">物品建模</a>的 3D 短刃为例，建议按这个顺序开 Display 面板：</p>
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">PLAIN TEXT</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg><span>复制</span></button></div><pre tabindex="0" aria-label="PLAIN TEXT代码块"><code class="hljs language-text">① 保存几何
+      ↓
+② GUI：略侧身 + 等比缩小，先让物品栏里像它
+      ↓
+③ Third Person Right：检查刀尖方向与握柄位置
+      ↓
+④ First Person Right：只调 Translate / Scale，避免挡准星
+      ↓
+⑤ 切换左手四组视角，确认镜像关系
+      ↓
+⑥ Ground 转一圈 + Fixed 正面检查
+      ↓
+⑦ 退出编辑面板看纯净预览 → 保存 → 导出</code></pre></div>
+<p>每一轮只处理一类问题：太大了就动 Scale，倾斜不对就动 Rotation，位置飘就动 Translation。三个量同时乱改，你很快会忘记哪一步奏效。</p>
+<h2 id="想偷懒又想要统一风格做自己的父模板">想偷懒又想要统一风格？做自己的父模板<a class="heading-anchor" href="#想偷懒又想要统一风格做自己的父模板" aria-label="链接到这一节">#</a></h2>
+<p>如果你有一整包 20 把同尺寸的武器，每把都重复填同一套 Display 很累。可以让模型继承一个自己制作的父模型：把公共的 <code>display</code> 写进模板模型，子模型只声明 <code>&quot;parent&quot;: &quot;你的命名空间:item/你的模板名&quot;</code> 和自己的贴图／几何。这样握持风格自然统一，改一次模板，整包受益。</p>
+<p>至于「物品自己挥手、呼吸浮动」这类动态展示，<code>display</code> 本身只定义静态姿势。社区插件会用 <strong>逐帧切换模型</strong> 或 <strong>展示实体</strong> 做动画：例如 Java Display Animator 会按不同展示上下文烘焙帧并导出资源包与驱动数据包，Animated Java 则面向展示实体做复杂动画。别把 Display 静态姿势和动画混为一谈；要动起来，请带着目标游戏版本和模组环境去<a href="plugins.html">插件图鉴</a>挑工具，并预留出调试数据包的时间。</p>
+<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方 Formats、Overview &amp; Tips；官方插件索引中 Double Sided Cubes、Free Rotation、Java Display Animator、Animated Java 的描述。短刃参数是演示起点，不是唯一正确答案。核对日期：2026-12-26。</p></aside>
+
+      </article>
+      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · Official sources</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench · Formats</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench · Overview & Tips</a><a href="https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/free_rotation" target="_blank" rel="noopener noreferrer">官方插件索引 · free_rotation</a></div></aside>
+<nav class="doc-pager" aria-label="章节翻页"><a class="pager-card pager-card--prev" href="texture.html" rel="prev"><span class="pager-card__kicker">← 上一篇 · 第 04 帖</span><span class="pager-card__meta">入门 · 约 10 分钟</span><strong>UV 与像素贴图：让每个像素落在正确的位置</strong></a><a class="pager-card pager-card--next" href="package.html" rel="next"><span class="pager-card__kicker">下一篇 · 第 06 帖 →</span><span class="pager-card__meta">进阶 · 约 7 分钟</span><strong>装进资源包：从导出的 JSON 到游戏里的那一眼</strong></a></nav>
+    </main>
+<aside class="toc" aria-label="本页目录"><p class="toc__label">On this page · 本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#为什么模型到了游戏里变大歪了反了" data-toc-link>为什么模型到了游戏里「变大、歪了、反了」</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#一次只调一个舞台gui-起步" data-toc-link>一次只调一个舞台：GUI 起步</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第三人称别人眼中的握持" data-toc-link>第三人称：别人眼中的握持</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第一人称离镜头最近的舞台" data-toc-link>第一人称：离镜头最近的舞台</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#ground-与-fixed躺着和挂着" data-toc-link>Ground 与 Fixed：躺着和挂着</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#一张实战调参路线" data-toc-link>一张实战调参路线</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#想偷懒又想要统一风格做自己的父模板" data-toc-link>想偷懒又想要统一风格？做自己的父模板</a></li></ul><a class="toc__top" href="#top">↑ 回到页面顶部</a></aside>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="index.html"><svg class="pixel-mark " width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><div><span class="footer-brand__name">方块手帖</span><span class="footer-brand__en">BLOCK NOTES</span></div></a>
+        <p class="footer__blurb">把建模的笨功夫，整理成能顺手翻的笔记。关于 Java 方块、物品、贴图，还有那些让编辑器更好玩的小工具。<br>愿你的下一件作品，既有像素的分寸，也有自己的脾气。</p>
+        <p class="footer__stamp"><i></i> 笔记校对 · 2026-12-26 · Blockbench 5.2.4</p>
+      </div>
+      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · Display 视角</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">官方与延伸</p><ul><li><a href="https://blockbench.net/" target="_blank" rel="noopener noreferrer">Blockbench 官网<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/downloads" target="_blank" rel="noopener noreferrer">下载最新版本<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/wiki/" target="_blank" rel="noopener noreferrer">使用手册与 Wiki<span class="ext">↗</span></a></li><li><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方 plugins.json<span class="ext">↗</span></a></li><li><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">本站 GitHub 仓库<span class="ext">↗</span></a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 小叶纸LP · 以 Markdown 写成，在 GitHub Pages 发布。</p>
+      <p><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">报告内容问题 ↗</a></p>
+      <p class="footer__disclaimer">方块手帖是爱好者编写的非官方文档，与 Mojang Studios、Microsoft 或 Blockbench 官方没有隶属关系。Minecraft 是 Mojang Studios 的商标，Blockbench 及文中提及的插件归各自作者所有。界面与资源包格式会随版本变化，请以你使用的游戏与工具版本为准。</p>
+    </div>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">
+  <div class="search-panel">
+    <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
+    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 113 节可搜</span></div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="Display">Display</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
+    <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>
+  </div>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

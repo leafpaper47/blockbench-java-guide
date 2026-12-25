@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4eedf">
+  <meta name="description" content="用纯立方体做一盏苔藓灯：从新建项目、改尺寸到 Box UV 和自动贴图。">
+  <meta name="author" content="小叶纸LP">
+  <title>方块建模：捏亮一盏苔藓灯 · 方块手帖</title>
+  <link rel="canonical" href="https://leafpaper47.github.io/blockbench-java-guideblock.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="方块手帖">
+  <meta property="og:title" content="方块建模：捏亮一盏苔藓灯 · 方块手帖">
+  <meta property="og:description" content="用纯立方体做一盏苔藓灯：从新建项目、改尺寸到 Box UV 和自动贴图。">
+  <meta property="og:url" content="https://leafpaper47.github.io/blockbench-java-guideblock.html">
+  <meta name="twitter:card" content="summary">
+  <!-- Theme boot runs before first paint so the saved choice never flashes. -->
+  <script>(function(){try{var saved=localStorage.getItem("blocknotes-theme");var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+</head>
+<body id="top" class="page-doc page-block">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="方块手帖 · 返回首页"><svg class="pixel-mark brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><span class="brand__text"><span class="brand__name">方块手帖</span><span class="brand__en">BLOCK NOTES</span></span></a>
+    <nav class="header__nav" aria-label="主导航"><a href="index.html">首页</a><a href="start.html" aria-current="true">上手</a><a href="display.html">进阶</a><a href="plugins.html">玩法</a></nav>
+    <div class="header__actions">
+      <button class="search-trigger" type="button" aria-label="搜索文档" aria-haspopup="dialog" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><span class="search-trigger__label">搜索</span><kbd class="search-trigger__key">Ctrl K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A8.7 8.7 0 0 1 9.8 3.2a8.7 8.7 0 1 0 11 11Z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar" data-nav-toggle><svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs-shell" style="--chapter-accent:#4f9a72">
+<aside class="sidebar" id="sidebar" aria-label="章节目录">
+  <div class="sidebar__inner">
+    <button class="icon-btn sidebar__close" type="button" aria-label="关闭章节目录" data-nav-close><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sidebar__top"><p class="side-kicker">FIELD INDEX · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
+<div class="side-group"><p class="side-group__label"><strong>入门</strong><span class="side-group__rule"></span><span>01 / 04 节</span></p><ul class="side-links"><li><a class="side-link" href="start.html"><span class="side-link__num">01</span><span>选型与准备</span></a></li><li><a class="side-link is-active" href="block.html" aria-current="page"><span class="side-link__num">02</span><span>方块：捏出第一块</span></a></li><li><a class="side-link" href="item.html"><span class="side-link__num">03</span><span>物品：从 2D 到 3D</span></a></li><li><a class="side-link" href="texture.html"><span class="side-link__num">04</span><span>UV 与像素贴图</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>Display 与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link" href="tips.html"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>拓展</strong><span class="side-group__rule"></span><span>03 / 02 节</span></p><ul class="side-links"><li><a class="side-link" href="plugins.html"><span class="side-link__num">08</span><span>插件与有趣功能</span></a></li><li><a class="side-link" href="faq.html"><span class="side-link__num">09</span><span>常见问题与排错</span></a></li></ul></div>
+    <div class="sidebar__foot"><div class="side-card"><p class="side-card__title"><i></i>阅读提示</p><p>本篇约 8 分钟读完。示例会随版本演进，请以你的游戏与工具版本为准；发现笔误或更好的做法，欢迎到 <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">GitHub</a> 告诉我。</p></div></div>
+  </div>
+</aside>
+  <div class="sidebar-scrim" data-nav-close aria-hidden="true"></div>
+  <div class="docs-content">
+    <main class="doc-main" id="main-content">
+      <article class="doc-article prose">
+        <header class="doc-hero" data-chapter="02"><div class="doc-hero__meta"><span class="chapter-badge">第 02 帖 · NOTE</span><span class="chapter-group-label">入门路线 / 入门</span></div><h1 class="doc-title">方块建模：捏亮一盏苔藓灯</h1></header>
+<div class="lead"><p>不用写一行代码，先用四个立方体做一盏会「发光」的装饰灯。你会顺手认识尺寸、UV、纹理绘制和导出。</p></div>
+<h2 id="我们要做的东西">我们要做的东西<a class="heading-anchor" href="#我们要做的东西" aria-label="链接到这一节">#</a></h2>
+<p>目标是一盏叫 <strong>苔藓灯（Moss Lamp）</strong> 的小摆件：底部是矮矮的深色石座，中间托着一颗暖黄的灯芯，上面盖着厚实的苔藓顶盖，最顶端留一颗小提钮。整体不超出单个方块的占地范围，却比单纯贴一张图更有体积感。</p>
+<p>在 Blockbench 里选择 <strong>Java Block/Item</strong> 格式，新建名为 <code>moss_lamp</code> 的项目。这个格式用于 Java 版方块和物品模型；它导出的是方块模型 JSON，支持 Box UV、Per-face UV、多张贴图与逐面旋转，但<strong>不支持在模型里做骨骼动画</strong>。</p>
+<p>先记住三个坐标常识：</p>
+<ul>
+<li>视口里的 <strong>X 是宽、Y 是高、Z 是长（深度）</strong>，不要把它们和屏幕上的上下左右混在一起。</li>
+<li>官方手册以 <strong>16 个单位 = 1 米</strong> 为尺度；原版一个标准方块正好是 16 × 16 × 16 个单位。搭装饰方块时，先让所有部件落在这个「积木盒」里。</li>
+<li>.bbmodel 才是可继续编辑的源文件。新建后立刻按 <code>Ctrl + S</code>，存成 <code>moss_lamp.bbmodel</code>。</li>
+</ul>
+<h2 id="第一步从底座开始搭">第一步：从底座开始搭<a class="heading-anchor" href="#第一步从底座开始搭" aria-label="链接到这一节">#</a></h2>
+<p>按右边的小表逐块添加。在 Edit 模式下用顶部的「添加立方体」按钮（也可从大纲的加号添加），每加一块就在侧边栏把尺寸改准确，再用移动工具摆到对应位置。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>部件</th><th>尺寸（X × Y × Z）</th><th>位置与作用</th></tr></thead><tbody><tr><td><strong>底座 Stone Base</strong></td><td>10 × 2 × 10</td><td>贴底、水平居中。给整盏灯一个稳固的深色基座</td></tr><tr><td><strong>灯芯 Core</strong></td><td>8 × 8 × 8</td><td>底面正好接在底座顶面上，同样水平居中。最抓眼球的暖色主体</td></tr><tr><td><strong>苔藓顶盖 Moss Cap</strong></td><td>12 × 2 × 12</td><td>接在灯芯顶上，比底座再宽一圈，像一顶压低的草帽</td></tr><tr><td><strong>提钮 Finial</strong></td><td>2 × 2 × 2</td><td>放在顶盖正中央，像一盏小灯被提起的钮扣</td></tr></tbody></table></div>
+<p>几个让造型「看起来像人做的」小习惯：</p>
+<ul>
+<li><strong>先大后小。</strong> 先定底座和灯芯的体量，再决定顶盖挑出多少边；不要一开始就纠结一颗像素的高光。</li>
+<li><strong>留一点缩进。</strong> 顶盖比灯芯宽 2 个单位，就会在边缘形成自然的挑檐。完全一样宽会显得像一根呆板的柱子。</li>
+<li><strong>对齐靠数值，不靠眼睛。</strong> 对称的部件让它们的 X、Z 中心保持一致；改完尺寸后回头检查一次位置。</li>
+<li><strong>现在就命名。</strong> 在大纲里双击默认的 cube 名称改成底座、灯芯等。导出的 JSON 不一定把这些名字带到游戏里，但你自己回看模型时会感谢现在的自己。</li>
+</ul>
+<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门<span class="callout__en">TIP</span></div><div class="callout__body">如果几块立方体重叠后出现闪烁的斑纹（Z-fighting），通常是两个面恰好挤在同一平面上。把其中一个稍微移开，或者用下一节会提到的 Inflate（膨胀）功能放大一点点，不要归咎于显卡。</p></div></aside>
+<h2 id="第二步让-uv-自动排好座位">第二步：让 UV 自动排好座位<a class="heading-anchor" href="#第二步让-uv-自动排好座位" aria-label="链接到这一节">#</a></h2>
+<p>立方体有了，还需要告诉游戏：每个面该看贴图的哪一块。这叫 <strong>UV 映射</strong>。</p>
+<p>对新手最省心的是 <strong>Box UV</strong>：每个立方体像一个摊开的纸盒，六个面按固定布局排在一张图上；你改立方体尺寸时，UV 会跟着变，不用逐面挪坐标。新建项目后，Blockbench 通常会替你建好一张默认贴图并自动分配 UV；若某个立方体还没被覆盖，可在 UV 面板里选中它并执行自动 UV 映射（Auto UV）。</p>
+<p>这一盏灯建议用一张统一贴图，选择 32 × 32 或更大的分辨率，让每个面都分到足够多的像素。贴图不一定要 16 × 16；<strong>像素艺术风格不等于只能低分辨率</strong>，但每个像素都要有存在的理由。</p>
+<p>Box UV 的好处是省事，代价也明确：它不擅长处理任意旋转后的映射，多个物体的面也可能需要你手动调整布局。等你开始做旋转过的立方体，或者想让一张贴图被不同部件复用，再读<a href="texture.html">UV 与像素贴图</a>里的 <strong>Per-face UV</strong>。</p>
+<h2 id="第三步在-paint-模式里上色">第三步：在 Paint 模式里上色<a class="heading-anchor" href="#第三步在-paint-模式里上色" aria-label="链接到这一节">#</a></h2>
+<p>切换到顶部的 <strong>Paint</strong> 模式。点一下贴图，先铺大色，再抠明暗。不要一上来就拿 1 像素画笔描边——先回答「光从哪儿来」。</p>
+<p>下面是一组可以直接照抄的配色，按「暗部 → 主色 → 亮部」排列：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-4"><thead><tr><th>材质</th><th>暗部</th><th>主色</th><th>亮部</th></tr></thead><tbody><tr><td>深色石座</td><td><code>#343b3a</code></td><td><code>#535f5a</code></td><td><code>#7c8a7e</code></td></tr><tr><td>苔藓绿</td><td><code>#244b3c</code></td><td><code>#4e8a56</code></td><td><code>#93c96a</code></td></tr><tr><td>暖光灯芯</td><td><code>#d9873d</code></td><td><code>#ffcf63</code></td><td><code>#fff0aa</code></td></tr><tr><td>古铜提钮</td><td><code>#6c4428</code></td><td><code>#b4773a</code></td><td><code>#f0bd6e</code></td></tr></tbody></table></div>
+<p>一个不容易翻车的工作顺序：</p>
+<ol>
+<li><strong>用油漆桶或大画笔铺主色。</strong> 底座用中间调的灰绿，苔藓顶盖用中间调的苔绿。顶面通常受光最多，可以更亮；两个侧面稍暗。</li>
+<li><strong>用稍暗的颜色分组。</strong> 在苔藓顶面点几簇深绿色像素，让它们像苔藓斑块而不是均匀噪点。亮部只点在受光的那一侧和边缘。</li>
+<li><strong>最后点睛。</strong> 灯芯先用暖橙铺底，把最亮的奶油黄集中在朝向观众的几个面上，接近边缘时过渡到橙。它不会有真正的光照效果，但高明度对比会让大脑觉得它在发亮。</li>
+<li><strong>随时切回来看看。</strong> 按 <code>Z</code> 可在 Textured／Solid／Wireframe 等视图间切换；贴图检查颜色，Solid 检查体块，Wireframe 检查有没有隐藏的穿帮面。</li>
+</ol>
+<p>画画时的小机关：按住 <code>Shift</code> 拖动画直线，按住 <code>Alt</code> 临时取色；开启 <strong>Mirror Painting</strong> 后，在一侧落笔会同步到对面，做对称灯罩尤其快。别开着镜像去画不对称的高光，否则你会困惑为什么两边同时亮了。</p>
+<aside class="callout callout--note" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">i</span>旁注<span class="callout__en">NOTE</span></div><div class="callout__body">Java Block/Item 的贴图默认会受世界光照影响：模型在背光角落会变暗。想要「自发光」，靠的是高对比、偏暖的贴图观感，或使用光影／模组支持的发光方案；单靠给贴图涂亮色，不会自动变成光源方块。</p></div></aside>
+<h2 id="第四步转一圈检查六个面">第四步：转一圈，检查六个面<a class="heading-anchor" href="#第四步转一圈检查六个面" aria-label="链接到这一节">#</a></h2>
+<p>回到 Edit，按住鼠标中键拖动旋转视角，按住 <code>Shift</code> 再加中键可平移，滚动滚轮缩放。至少检查四个水平方向和底面：</p>
+<ul>
+<li>灯芯有没有在底座或顶盖边缘露出不该露的缝？</li>
+<li>底盖下面是不是露着没上色的默认贴图？</li>
+<li>苔藓盖的厚边是否比顶面更暗，让体积站得住？</li>
+<li>线框视图里有没有被挡住的多余面？隐藏面通常可以删掉节省面数，但别把以后能看到的背面也剪没了。</li>
+</ul>
+<p>官方把立方体旋转标为支持，但提醒了版本差异：旧版 Java 对旋转角度和轴有约束（曾长期只能取 22.5° 的倍数，且一个立方体通常只绕一个轴旋转），1.21.6 起限制有所放宽。这盏灯只用水平、垂直的立方体，不涉及这个坑。</p>
+<h2 id="第五步保存导出然后才进游戏">第五步：保存、导出，然后才进游戏<a class="heading-anchor" href="#第五步保存导出然后才进游戏" aria-label="链接到这一节">#</a></h2>
+<p>先 <code>Ctrl + S</code> 保存 .bbmodel，再通过导出菜单输出 Java 方块模型 JSON，例如存为 <code>moss_lamp.json</code>。导出文件记录的是：</p>
+<ul>
+<li><code>textures</code>：模型用到的贴图变量名与命名空间路径；</li>
+<li><code>elements</code>：每个立方体的 <code>from</code>、<code>to</code> 坐标、面与 UV；</li>
+<li>可选的 <code>display</code> 与 <code>parent</code> 等显示或继承信息。</li>
+</ul>
+<p>这些 JSON 里的数字通常不再适合手改。要调整造型，请回到 .bbmodel 改完再导出。导出的模型只是「长相」，它不会自动带来一个可放置的方块，也不会改变碰撞箱、硬度或掉落物：在纯资源包里，它只能接到已有的方块外观上；要新增独立方块 ID，得依靠模组或服务端插件。把文件放到哪个目录、怎样让游戏读到它，<a href="package.html">装进资源包</a>会一步步拆开。</p>
+<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门<span class="callout__en">TIP</span></div><div class="callout__body">想让灯在物品栏里也有个漂亮的图标？不要直接把整块灯光模型丢过去。给同一个方块再导出一个适合 GUI 的展示模型，或直接使用方块模型作为物品模型并在 Display 模式里调角度，下一页<a href="item.html">物品建模</a>会讲。</p></div></aside>
+<h2 id="这一页你带走了什么">这一页你带走了什么<a class="heading-anchor" href="#这一页你带走了什么" aria-label="链接到这一节">#</a></h2>
+<ul>
+<li>用 4 个精确尺寸的立方体搭出一个有层次的装饰方块；</li>
+<li>理解 Box UV 自动摊平与随尺寸更新，知道 Per-face UV 何时上场；</li>
+<li>用「大色 → 明暗分组 → 点亮重点」的顺序画完整像素贴图；</li>
+<li>知道 .bbmodel 是源文件、JSON 是导出物，以及模型不等于方块行为。</li>
+</ul>
+<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方 Formats、Overview &amp; Tips、Minecraft Style Guide。模型案例为原创教学示例。核对日期：2026-12-26。</p></aside>
+
+      </article>
+      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · Official sources</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/blockbench/formats" target="_blank" rel="noopener noreferrer">Blockbench · Formats</a><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench · Overview & Tips</a><a href="https://blockbench.net/wiki/guides/minecraft-style-guide" target="_blank" rel="noopener noreferrer">Blockbench · Minecraft Style Guide</a></div></aside>
+<nav class="doc-pager" aria-label="章节翻页"><a class="pager-card pager-card--prev" href="start.html" rel="prev"><span class="pager-card__kicker">← 上一篇 · 第 01 帖</span><span class="pager-card__meta">入门 · 约 5 分钟</span><strong>先选对格式，再动手</strong></a><a class="pager-card pager-card--next" href="item.html" rel="next"><span class="pager-card__kicker">下一篇 · 第 03 帖 →</span><span class="pager-card__meta">入门 · 约 10 分钟</span><strong>物品建模：从一张图标到一把 3D 短刃</strong></a></nav>
+    </main>
+<aside class="toc" aria-label="本页目录"><p class="toc__label">On this page · 本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#我们要做的东西" data-toc-link>我们要做的东西</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第一步从底座开始搭" data-toc-link>第一步：从底座开始搭</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第二步让-uv-自动排好座位" data-toc-link>第二步：让 UV 自动排好座位</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第三步在-paint-模式里上色" data-toc-link>第三步：在 Paint 模式里上色</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第四步转一圈检查六个面" data-toc-link>第四步：转一圈，检查六个面</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#第五步保存导出然后才进游戏" data-toc-link>第五步：保存、导出，然后才进游戏</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#这一页你带走了什么" data-toc-link>这一页你带走了什么</a></li></ul><a class="toc__top" href="#top">↑ 回到页面顶部</a></aside>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="index.html"><svg class="pixel-mark " width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><div><span class="footer-brand__name">方块手帖</span><span class="footer-brand__en">BLOCK NOTES</span></div></a>
+        <p class="footer__blurb">把建模的笨功夫，整理成能顺手翻的笔记。关于 Java 方块、物品、贴图，还有那些让编辑器更好玩的小工具。<br>愿你的下一件作品，既有像素的分寸，也有自己的脾气。</p>
+        <p class="footer__stamp"><i></i> 笔记校对 · 2026-12-26 · Blockbench 5.2.4</p>
+      </div>
+      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · Display 视角</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">官方与延伸</p><ul><li><a href="https://blockbench.net/" target="_blank" rel="noopener noreferrer">Blockbench 官网<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/downloads" target="_blank" rel="noopener noreferrer">下载最新版本<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/wiki/" target="_blank" rel="noopener noreferrer">使用手册与 Wiki<span class="ext">↗</span></a></li><li><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方 plugins.json<span class="ext">↗</span></a></li><li><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">本站 GitHub 仓库<span class="ext">↗</span></a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 小叶纸LP · 以 Markdown 写成，在 GitHub Pages 发布。</p>
+      <p><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">报告内容问题 ↗</a></p>
+      <p class="footer__disclaimer">方块手帖是爱好者编写的非官方文档，与 Mojang Studios、Microsoft 或 Blockbench 官方没有隶属关系。Minecraft 是 Mojang Studios 的商标，Blockbench 及文中提及的插件归各自作者所有。界面与资源包格式会随版本变化，请以你使用的游戏与工具版本为准。</p>
+    </div>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">
+  <div class="search-panel">
+    <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
+    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 113 节可搜</span></div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="Display">Display</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
+    <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>
+  </div>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

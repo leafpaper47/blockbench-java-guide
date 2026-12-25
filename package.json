@@ -1,0 +1,17 @@
+{
+  "name": "blockbench-field-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "方块手帖 — Blockbench Java Edition 方块与物品模型中文手册",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "marked": "18.4.4",
+    "highlight.js": "11.13.0",
+    "playwright-core": "1.61.0"
+  }
+}

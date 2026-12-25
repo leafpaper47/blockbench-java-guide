@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4eedf">
+  <meta name="description" content="滑条里写公式、用 Inflate 保住 UV、用显示视图抓背面——小动作，大效率。">
+  <meta name="author" content="小叶纸LP">
+  <title>高手效率手册：把时间花在造型上 · 方块手帖</title>
+  <link rel="canonical" href="https://leafpaper47.github.io/blockbench-java-guidetips.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="方块手帖">
+  <meta property="og:title" content="高手效率手册：把时间花在造型上 · 方块手帖">
+  <meta property="og:description" content="滑条里写公式、用 Inflate 保住 UV、用显示视图抓背面——小动作，大效率。">
+  <meta property="og:url" content="https://leafpaper47.github.io/blockbench-java-guidetips.html">
+  <meta name="twitter:card" content="summary">
+  <!-- Theme boot runs before first paint so the saved choice never flashes. -->
+  <script>(function(){try{var saved=localStorage.getItem("blocknotes-theme");var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+</head>
+<body id="top" class="page-doc page-tips">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="方块手帖 · 返回首页"><svg class="pixel-mark brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><span class="brand__text"><span class="brand__name">方块手帖</span><span class="brand__en">BLOCK NOTES</span></span></a>
+    <nav class="header__nav" aria-label="主导航"><a href="index.html">首页</a><a href="start.html">上手</a><a href="display.html" aria-current="true">进阶</a><a href="plugins.html">玩法</a></nav>
+    <div class="header__actions">
+      <button class="search-trigger" type="button" aria-label="搜索文档" aria-haspopup="dialog" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><span class="search-trigger__label">搜索</span><kbd class="search-trigger__key">Ctrl K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A8.7 8.7 0 0 1 9.8 3.2a8.7 8.7 0 1 0 11 11Z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar" data-nav-toggle><svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs-shell" style="--chapter-accent:#9f8fe3">
+<aside class="sidebar" id="sidebar" aria-label="章节目录">
+  <div class="sidebar__inner">
+    <button class="icon-btn sidebar__close" type="button" aria-label="关闭章节目录" data-nav-close><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sidebar__top"><p class="side-kicker">FIELD INDEX · 章节</p><h2 class="sidebar__title">章节目录</h2></div>
+<div class="side-group"><p class="side-group__label"><strong>入门</strong><span class="side-group__rule"></span><span>01 / 04 节</span></p><ul class="side-links"><li><a class="side-link" href="start.html"><span class="side-link__num">01</span><span>选型与准备</span></a></li><li><a class="side-link" href="block.html"><span class="side-link__num">02</span><span>方块：捏出第一块</span></a></li><li><a class="side-link" href="item.html"><span class="side-link__num">03</span><span>物品：从 2D 到 3D</span></a></li><li><a class="side-link" href="texture.html"><span class="side-link__num">04</span><span>UV 与像素贴图</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>进阶</strong><span class="side-group__rule"></span><span>02 / 03 节</span></p><ul class="side-links"><li><a class="side-link" href="display.html"><span class="side-link__num">05</span><span>Display 与手持视角</span></a></li><li><a class="side-link" href="package.html"><span class="side-link__num">06</span><span>装进资源包</span></a></li><li><a class="side-link is-active" href="tips.html" aria-current="page"><span class="side-link__num">07</span><span>高手效率技巧</span></a></li></ul></div>
+<div class="side-group"><p class="side-group__label"><strong>拓展</strong><span class="side-group__rule"></span><span>03 / 02 节</span></p><ul class="side-links"><li><a class="side-link" href="plugins.html"><span class="side-link__num">08</span><span>插件与有趣功能</span></a></li><li><a class="side-link" href="faq.html"><span class="side-link__num">09</span><span>常见问题与排错</span></a></li></ul></div>
+    <div class="sidebar__foot"><div class="side-card"><p class="side-card__title"><i></i>阅读提示</p><p>本篇约 7 分钟读完。示例会随版本演进，请以你的游戏与工具版本为准；发现笔误或更好的做法，欢迎到 <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">GitHub</a> 告诉我。</p></div></div>
+  </div>
+</aside>
+  <div class="sidebar-scrim" data-nav-close aria-hidden="true"></div>
+  <div class="docs-content">
+    <main class="doc-main" id="main-content">
+      <article class="doc-article prose">
+        <header class="doc-hero" data-chapter="07"><div class="doc-hero__meta"><span class="chapter-badge">第 07 帖 · NOTE</span><span class="chapter-group-label">进阶路线 / 进阶</span></div><h1 class="doc-title">高手效率手册：把时间花在造型上</h1></header>
+<div class="lead"><p>建模的快乐不该消耗在「第 37 次把视角转回正面」和「忘了保存」上。这里是一套从看清、做对到反复验证的小习惯。</p></div>
+<h2 id="视角与界面先学走位再学出招">视角与界面：先学走位，再学出招<a class="heading-anchor" href="#视角与界面先学走位再学出招" aria-label="链接到这一节">#</a></h2>
+<p>以下操作来自 Blockbench 官方 Overview &amp; Tips；不同版本或自定义键位可能略有差别。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="table--cols-3"><thead><tr><th>你想做什么</th><th>操作</th><th>小提示</th></tr></thead><tbody><tr><td>环绕观察模型</td><td>按住鼠标中键拖动</td><td>先绕一圈看清体积，再动手改</td></tr><tr><td>平移视角</td><td>Shift + 鼠标中键拖动</td><td>把想修的接缝挪到视野中央</td></tr><tr><td>缩放视野</td><td>Ctrl + 鼠标中键拖动，或滚轮</td><td>画像素时再放大，不要全程贴着看</td></tr><tr><td>临时收起侧栏</td><td><code>Ctrl + B</code></td><td>想看整体比例时腾出画布</td></tr><tr><td>全选</td><td><code>Ctrl + A</code></td><td>在正确模式与面板里才生效，先确认焦点</td></tr><tr><td>切换显示样式</td><td><code>Z</code></td><td>在 Textured／Solid／Wireframe 间轮换，检查轮廓与穿插</td></tr><tr><td>截图记录</td><td><code>Ctrl + P</code></td><td>给阶段成果留一张图，方便自己对比</td></tr></tbody></table></div>
+<p><strong>线框（Wireframe）是 X 光机。</strong> 贴图会掩盖两个面完全重合的接缝；切到线框或纯色，立刻能看见穿模和多余立方体。每次大改后按一次 <code>Z</code> 转一圈，比放大盯纹理靠谱。</p>
+<h2 id="造型少而准比多而碎更有力">造型：少而准，比多而碎更有力<a class="heading-anchor" href="#造型少而准比多而碎更有力" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li><strong>先定大轮廓，再切分部件。</strong> 方块类和短刃类都先问一句：剪影认得出什么？如果只看到一团复杂方块，先删掉不服务轮廓的装饰。</li>
+<li><strong>每个面都要有归宿。</strong> 新独立立方体的六个面默认并非自动都好看：底面、背面在手持或地面场景会暴露。上色前把模型翻个面。</li>
+<li><strong>善用 Inflate，但别把它当万能胶。</strong> Inflate 在保持 UV 的情况下均匀胀大，可用来加一点倒角的错觉、解决两个面贴合造成的闪烁。但两个立方体完全共面时的 <strong>Z-fighting（闪烁条纹）</strong>，根本做法是把它们拉开距离、错开位置或改用合理的尺寸重叠；导出前务必在纯净预览里检查。</li>
+<li><strong>Java 方块模型要尊重旋转限制。</strong> 官方格式表显示 Java Block/Item 的立方体逐轴旋转能力有限，旧版本还限制为常见角度倍数；1.21.6 起才放宽到更自由的角度。做复杂斜切前先核对目标版本；方块用规整角度也能做出极好的造型。</li>
+<li><strong>先做主角，再添配角。</strong> 一盏苔藓灯，灯芯最亮；一把短刃，刃身最亮。次要部件用低饱和色退后，一件作品只需要一个视觉焦点。</li>
+</ol>
+<h2 id="uv-与贴图提前布局少返工">UV 与贴图：提前布局，少返工<a class="heading-anchor" href="#uv-与贴图提前布局少返工" aria-label="链接到这一节">#</a></h2>
+<ul>
+<li><strong>Box UV 还是 Per-face UV，先想清楚再铺开。</strong> Box UV 像一个盒子展开图，自动为各面分配区域；Per-face UV 则允许逐面指向贴图具体位置。对要旋转、要精确控制正反面的部件，Per-face 更稳；纯色块或简单方块从 Box UV 起步很快。</li>
+<li><strong>Per-face UV 在旋转 90° 时更能保持映射稳定。</strong> 官方盘点特别提到 Box UV 在旋转后容易出现贴图不跟着走。如果你的部件会旋转，优先逐面映射。</li>
+<li><strong>避光出血。</strong> 相邻 UV 岛靠得太近，采样时可能把邻居的颜色吸过来，边缘出现细线。官方插件 <strong>Plaster</strong>（JannisX11）专门通过缩小 UV 减少 texture bleeding；也可手动给相邻区域留透明或空白 padding。</li>
+<li><strong>Flip 不只是视觉镜像。</strong> 官方说明 Flip 会镜像模型并交换左右骨骼名；涉及成对部件与动画时，先看清你的命名是否还符合实际左右。</li>
+<li><strong>绘画时用色相偏移而不是只加白。</strong> 亮部向暖／偏黄绿，暗部向冷／深青或深紫，颜色才有「空气」；饱和度最高的颜色留给焦点。不要用满屏纯黑做阴影，深色里也要保留一点色相变化。</li>
+<li><strong>按用途画，而不是按面积填满。</strong> 16×16 手持贴图重在轮廓和明暗块，残酷缩小后会消失的单像素花活不如一条清晰的亮边。</li>
+<li><strong>善用对称，但人为打破一次。</strong> 对称让建模快，不对称的小记号（一片羽饰、一块裂纹、一两颗苔点）让作品被记住。只在一侧做，另一侧保持克制。</li>
+</ul>
+<h2 id="五个真能提速的习惯">五个真能提速的习惯<a class="heading-anchor" href="#五个真能提速的习惯" aria-label="链接到这一节">#</a></h2>
+<h3 id="1-把枢轴放在关节不是几何中心">1. 把枢轴放在关节，不是几何中心<a class="heading-anchor" href="#1-把枢轴放在关节不是几何中心" aria-label="链接到这一节">#</a></h3>
+<p>做动画或旋转部件时，旋转中心决定动作是否自然。门应该绕铰链转，手臂绕肩，腿绕髋。建模时就在关节处放好 Pivot，之后摆姿势时间省一半。Blockbench 的 Animate 模式用骨骼、关键帧与 Graph Editor 处理运动；Java Block/Item 格式本身导出静态模型，别把动画工程和普通资源包交付混为一谈。</p>
+<h3 id="2-用数值表达式做可重复的微调">2. 用数值表达式做可重复的微调<a class="heading-anchor" href="#2-用数值表达式做可重复的微调" aria-label="链接到这一节">#</a></h3>
+<p>Blockbench 的若干数值滑块支持算式。官方文档举过 <code>math.random(-30, 30)</code> 这样的随机示例与 <code>*2</code> 这类基于前值的缩放。想把一组部件统一放大两倍时，不必逐个输入结果；但随机值不利于复现，最终定稿前把不想要的随机性消掉。</p>
+<h3 id="3-内行看面不只看模型体量">3. 内行看面，不只看模型体量<a class="heading-anchor" href="#3-内行看面不只看模型体量" aria-label="链接到这一节">#</a></h3>
+<p>看不见的相邻面、被包在内部的面会让工程更臃肿、后续更难选部件。官方插件 <strong>Optimize</strong>（Krozi）可隐藏被完全遮挡的面；<strong>Double Sided Cubes</strong>（SnaveSutit）可生成反面副本，适合需要两面可见的薄片。先用小零件试清楚插件行为、保留备份，再对复杂模型批量处理；删面后一定从多个角度检查是否露出空洞。</p>
+<h3 id="4-给自己的工程起一套能活过三个月的名字">4. 给自己的工程起一套能活过三个月的名字<a class="heading-anchor" href="#4-给自己的工程起一套能活过三个月的名字" aria-label="链接到这一节">#</a></h3>
+<p>命名全小写加下划线是资源包的硬习惯；工程内部则建议用能读懂的部件命名，例如 <code>blade_Primary</code> 不如 <code>blade_main</code>、<code>guard_bronze</code> 直白。一个模型里有十把不同贴图的 cube 叫 <code>Cube 1…10</code>，三天后没人知道哪个是羽饰。文件夹也按项目分组：模型、源工程、贴图、发布包各有归处。</p>
+<h3 id="5-小步保存阶段截图按场景验收">5. 小步保存，阶段截图，按场景验收<a class="heading-anchor" href="#5-小步保存阶段截图按场景验收" aria-label="链接到这一节">#</a></h3>
+<ul>
+<li>官方默认约每 10 分钟自动备份，这个间隔可以调整；自动备份不是免死金牌，重大改动前另存版本仍然值得。</li>
+<li>每完成一个阶段按 <code>Ctrl + P</code> 截图，记录「底座完成」「上色完成」「展示调完」的对比。调 Display 时尤其有用：你会记得哪个姿势更好看。</li>
+<li>靠功能记录进度只是方法之一：<strong>备份与版本管理</strong>同样重要。官方插件索引里有 Backup Viewer（Ewan Howell），可辅助浏览备份；复杂实验从命名清晰的副本开始，别在唯一一份源文件上试破坏性批量优化。</li>
+</ul>
+<h2 id="一份-15-分钟的交付前巡检">一份 15 分钟的交付前巡检<a class="heading-anchor" href="#一份-15-分钟的交付前巡检" aria-label="链接到这一节">#</a></h2>
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">PLAIN TEXT</span><button class="copy-code" type="button" aria-label="复制这段代码" title="复制代码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4"/><path d="M10.8 5.2V3.7a1.4 1.4 0 0 0-1.4-1.4H3.7a1.4 1.4 0 0 0-1.4 1.4v5.7a1.4 1.4 0 0 0 1.4 1.4h1.5"/></svg><span>复制</span></button></div><pre tabindex="0" aria-label="PLAIN TEXT代码块"><code class="hljs language-text">□ Edit / 纯净预览绕模型一圈：背面、底面是否有空洞或忘上色的白面？
+□ 按 Z 看线框：有无完全共面的面、意外多余立方体？
+□ Paint 放大检查：轮廓、透明背景、边缘是否有相邻色渗入？
+□ Display：GUI、左右手第一人称／第三人称、ground、fixed 都看过？
+□ 保存 .bbmodel，导出模型 JSON 与 PNG；命名、小写、引用路径对得上？
+□ 1.21.4+ 资源包有 items/&lt;id&gt;.json 吗？pack.mcmeta 的 pack_format 对吗？
+□ 导出一份干净副本重新导入或装进独立测试世界验收。</code></pre></div>
+<aside class="callout callout--tip" role="note"><div class="callout__title"><span class="callout__icon" aria-hidden="true">✦</span>小窍门<span class="callout__en">TIP</span></div><div class="callout__body">想更进一步提升效率，可以到<a href="plugins.html">插件图鉴</a>看点击取色的调色工具、梯级复制、批量上色与预览增强。插件是加速器，不是替代品：先掌握内置工具，才知道自己缺的是哪一块。</p></div></aside>
+<aside class="basis-note"><p><strong>本页依据</strong>：Blockbench 官方 Overview &amp; Tips（导航、Inflate、Flip、快捷键、动画与备份）、Formats（Java 旋转限制与模式能力）、官方插件索引中 Plaster、Optimize、Double Sided Cubes、Backup Viewer 的描述。核对日期：2026-12-26。</p></aside>
+
+      </article>
+      <aside class="doc-refs" aria-label="本页参考的官方资料"><p class="doc-refs__title">延伸阅读 · Official sources</p><div class="doc-refs__links"><a href="https://blockbench.net/wiki/guides/blockbench-overview-tips" target="_blank" rel="noopener noreferrer">Blockbench · Overview & Tips</a><a href="https://blockbench.net/wiki/guides/minecraft-style-guide" target="_blank" rel="noopener noreferrer">Blockbench · Minecraft Style Guide</a><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方插件索引 · plugins.json</a></div></aside>
+<nav class="doc-pager" aria-label="章节翻页"><a class="pager-card pager-card--prev" href="package.html" rel="prev"><span class="pager-card__kicker">← 上一篇 · 第 06 帖</span><span class="pager-card__meta">进阶 · 约 7 分钟</span><strong>装进资源包：从导出的 JSON 到游戏里的那一眼</strong></a><a class="pager-card pager-card--next" href="plugins.html" rel="next"><span class="pager-card__kicker">下一篇 · 第 08 帖 →</span><span class="pager-card__meta">拓展 · 约 15 分钟</span><strong>插件与有趣功能：给方块工作台加装玩具箱</strong></a></nav>
+    </main>
+<aside class="toc" aria-label="本页目录"><p class="toc__label">On this page · 本页目录</p><ul class="toc__list"><li class="toc__item toc__item--h2"><a class="toc__link" href="#视角与界面先学走位再学出招" data-toc-link>视角与界面：先学走位，再学出招</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#造型少而准比多而碎更有力" data-toc-link>造型：少而准，比多而碎更有力</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#uv-与贴图提前布局少返工" data-toc-link>UV 与贴图：提前布局，少返工</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#五个真能提速的习惯" data-toc-link>五个真能提速的习惯</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#1-把枢轴放在关节不是几何中心" data-toc-link>1. 把枢轴放在关节，不是几何中心</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#2-用数值表达式做可重复的微调" data-toc-link>2. 用数值表达式做可重复的微调</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#3-内行看面不只看模型体量" data-toc-link>3. 内行看面，不只看模型体量</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#4-给自己的工程起一套能活过三个月的名字" data-toc-link>4. 给自己的工程起一套能活过三个月的名字</a></li>
+<li class="toc__item toc__item--h3"><a class="toc__link" href="#5-小步保存阶段截图按场景验收" data-toc-link>5. 小步保存，阶段截图，按场景验收</a></li>
+<li class="toc__item toc__item--h2"><a class="toc__link" href="#一份-15-分钟的交付前巡检" data-toc-link>一份 15 分钟的交付前巡检</a></li></ul><a class="toc__top" href="#top">↑ 回到页面顶部</a></aside>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="index.html"><svg class="pixel-mark " width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><polygon points="16,2 30,10 16,18 2,10" fill="#8ed078"/><polygon points="2,10 16,18 16,32 2,24" fill="#4d9f76"/><polygon points="16,18 30,10 30,24 16,32" fill="#28614f"/><rect x="14" y="5" width="4" height="5" fill="#ffd27a"/><rect x="15" y="4" width="2" height="2" fill="#fff0c4"/><rect x="5" y="15" width="3" height="3" fill="#76bd92"/><rect x="22" y="19" width="3" height="2" fill="#3b7f68"/></svg><div><span class="footer-brand__name">方块手帖</span><span class="footer-brand__en">BLOCK NOTES</span></div></a>
+        <p class="footer__blurb">把建模的笨功夫，整理成能顺手翻的笔记。关于 Java 方块、物品、贴图，还有那些让编辑器更好玩的小工具。<br>愿你的下一件作品，既有像素的分寸，也有自己的脾气。</p>
+        <p class="footer__stamp"><i></i> 笔记校对 · 2026-12-26 · Blockbench 5.2.4</p>
+      </div>
+      <div class="footer-col"><p class="footer-col__title">从这里开始</p><ul><li><a href="start.html">01 · 选型与准备</a></li><li><a href="block.html">02 · 方块建模</a></li><li><a href="item.html">03 · 物品建模</a></li><li><a href="texture.html">04 · UV 与贴图</a></li><li><a href="display.html">05 · Display 视角</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">官方与延伸</p><ul><li><a href="https://blockbench.net/" target="_blank" rel="noopener noreferrer">Blockbench 官网<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/downloads" target="_blank" rel="noopener noreferrer">下载最新版本<span class="ext">↗</span></a></li><li><a href="https://blockbench.net/wiki/" target="_blank" rel="noopener noreferrer">使用手册与 Wiki<span class="ext">↗</span></a></li><li><a href="https://github.com/JannisX11/blockbench-plugins/blob/master/plugins.json" target="_blank" rel="noopener noreferrer">官方 plugins.json<span class="ext">↗</span></a></li><li><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">本站 GitHub 仓库<span class="ext">↗</span></a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 小叶纸LP · 以 Markdown 写成，在 GitHub Pages 发布。</p>
+      <p><a href="https://github.com/leafpaper47/blockbench-java-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/leafpaper47/blockbench-java-guide/issues" target="_blank" rel="noopener noreferrer">报告内容问题 ↗</a></p>
+      <p class="footer__disclaimer">方块手帖是爱好者编写的非官方文档，与 Mojang Studios、Microsoft 或 Blockbench 官方没有隶属关系。Minecraft 是 Mojang Studios 的商标，Blockbench 及文中提及的插件归各自作者所有。界面与资源包格式会随版本变化，请以你使用的游戏与工具版本为准。</p>
+    </div>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading">
+  <div class="search-panel">
+    <h2 class="sr-only" id="search-heading">搜索方块手帖</h2>
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.7"/><path d="m16.1 16.1 4.3 4.3"/></svg><input class="search-input" id="search-input" type="search" placeholder="搜索方块、UV、Display、插件名…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-count" aria-label="搜索关键词"><kbd>Esc</kbd></div>
+    <div class="search-meta"><span id="search-count" aria-live="polite">输入关键词开始搜索</span><span class="search-meta__kind">全站 113 节可搜</span></div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"><div class="search-empty"><strong>想翻哪一页？</strong><p>标题、正文和代码词都能搜。也可以先点一个常用词：</p><div class="search-chips"><button type="button" class="search-chip" data-search-chip="UV">UV</button><button type="button" class="search-chip" data-search-chip="Display">Display</button><button type="button" class="search-chip" data-search-chip="Palette Swap">Palette Swap</button><button type="button" class="search-chip" data-search-chip="紫黑格">紫黑格</button><button type="button" class="search-chip" data-search-chip="资源包">资源包</button><button type="button" class="search-chip" data-search-chip="动画">动画</button></div></div></div>
+    <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-footer__hint">Markdown 全文索引 · 无需联网</span></div>
+  </div>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
